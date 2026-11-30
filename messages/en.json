@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Entry Store",
+    "description": "AI skills, extensions and custom development for accounting"
+  },
+  "nav": {
+    "catalog": "Products",
+    "sell": "Sell",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Entry Store",
+    "lead": "AI skills, extensions and custom development built by the Entry community.",
+    "empty": "No products yet."
+  },
+  "product": {
+    "by": "{seller}",
+    "perMonth": "₮ / month",
+    "oneTime": "₮",
+    "quote": "Request a quote",
+    "buy": "Buy",
+    "trial": "Start free trial",
+    "soon": "Coming soon",
+    "hasCode": "This package contains code — review the source before installing.",
+    "back": "All products"
+  },
+  "kinds": {
+    "entry_plan": "Subscription",
+    "skill_pack": "AI skill",
+    "custom_package": "Extension",
+    "service": "Development"
+  },
+  "sell": {
+    "title": "Sell on Entry Store",
+    "lead": "Sell your AI skills, extensions and development services to Entry users.",
+    "commission": "Commission: {rate}%",
+    "step1": "Apply as a seller with your Entry account",
+    "step2": "The Entry team verifies you once",
+    "step3": "Publish products and get paid monthly",
+    "cta": "Become a seller",
+    "soon": "Opening soon"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Entry Store",
+    "description": "会计领域的 AI 技能、扩展与定制开发"
+  },
+  "nav": {
+    "catalog": "产品",
+    "sell": "出售",
+    "language": "语言"
+  },
+  "home": {
+    "title": "Entry Store",
+    "lead": "由 Entry 社区打造的 AI 技能、扩展与定制开发。",
+    "empty": "暂无产品。"
+  },
+  "product": {
+    "by": "{seller}",
+    "perMonth": "₮ / 月",
+    "oneTime": "₮",
+    "quote": "询价",
+    "buy": "购买",
+    "trial": "免费试用",
+    "soon": "即将推出",
+    "hasCode": "此软件包包含代码——安装前请审查源代码。",
+    "back": "全部产品"
+  },
+  "kinds": {
+    "entry_plan": "订阅",
+    "skill_pack": "AI 技能",
+    "custom_package": "扩展",
+    "service": "开发服务"
+  },
+  "sell": {
+    "title": "在 Entry Store 出售",
+    "lead": "向 Entry 用户出售您的 AI 技能、扩展和开发服务。",
+    "commission": "佣金：{rate}%",
+    "step1": "使用 Entry 账户申请成为卖家",
+    "step2": "Entry 团队一次性审核",
+    "step3": "发布产品，每月结算收入",
+    "cta": "成为卖家",
+    "soon": "即将开放"
+  }
+}

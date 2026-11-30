@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Өнгө ЗӨВХӨН токеноор — component дотор hex/rgba бичихгүй. */
+:root {
+  --es-bg: #ffffff;
+  --es-surface: #f6f7f9;
+  --es-border: #e3e6ea;
+  --es-fg: #14171a;
+  --es-muted: #5b6470;
+  --es-accent: #1f5eff;
+  --es-accent-fg: #ffffff;
+  --es-warn-bg: #fff6e0;
+  --es-warn-fg: #7a5200;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --es-bg: #0f1115;
+    --es-surface: #171a20;
+    --es-border: #2a2f37;
+    --es-fg: #e8eaed;
+    --es-muted: #9aa3ad;
+    --es-accent: #5b8cff;
+    --es-accent-fg: #0f1115;
+    --es-warn-bg: #2e2510;
+    --es-warn-fg: #f3c766;
+  }
+}
+@theme inline {
+  --color-bg: var(--es-bg);
+  --color-surface: var(--es-surface);
+  --color-line: var(--es-border);
+  --color-fg: var(--es-fg);
+  --color-muted: var(--es-muted);
+  --color-accent: var(--es-accent);
+  --color-accent-fg: var(--es-accent-fg);
+  --color-warn-bg: var(--es-warn-bg);
+  --color-warn-fg: var(--es-warn-fg);
+}
+body {
+  background: var(--es-bg);
+  color: var(--es-fg);
+}

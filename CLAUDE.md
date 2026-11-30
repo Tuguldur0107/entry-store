@@ -1,0 +1,32 @@
+# Entry Store — CLAUDE.md
+
+Entry-ийн хэрэглэгчид AI skill, өргөтгөл, захиалгат хөгжүүлэлтээ борлуулах дэлгүүр. Шийдвэр
+D1–D6, үе шат, нээлттэй асуулт: `docs/00-proposal.md` — код хөндөхийн ӨМНӨ уншина.
+Core: `Tuguldur0107/entry-accounting` (түүний CLAUDE.md-ийн нягтлан бодох, татварын дүрэм энд ч хамаарна).
+
+## Технологи
+Next.js 16 App Router · TypeScript · next-intl (хэл URL-д) · Drizzle + PostgreSQL (store-ийн ӨӨРИЙН DB) ·
+Tailwind 4 · тест `node:test` + tsx.
+
+## Хатуу дүрэм
+- **Core-ийн DB-д ХЭЗЭЭ Ч шууд хандахгүй** — зөвхөн HTTP (platform API Bearer, OAuth). Core-ийн billing
+  (`entry_plan`-ийн төлбөр) store-д ДАВХАРДУУЛАХГҮЙ — checkout core руу
+- **Entry = merchant of record** (D2): бүх мөнгө Entry-ийн QPay мерчантаар, eBarimt Entry бүтэн дүнгээр
+- **Мөнгө ЗӨВХӨН `lib/money/split.ts`** (BigInt ₮, half-up, суурь = НӨАТ-гүй дүн); Entry-ийн цэвэр байр
+  суурь = шимтгэл гэдгийг тест сахиулна. Хуваарийг өөр газар бодохгүй
+- **Хувь (шимтгэл, НӨАТ) кодод бичихгүй** — `store_rates` огноотой, `rateAt`; үе байхгүй бол ШИДНЭ
+  (хувь ЗОХИОХГҮЙ). Захиалгын мөрд тэр мөчийн хувь, дүн snapshot — хойно өөрчлөгдөхгүй
+- **IFRS 15 ≠ татвар**: Entry нь агент → орлого = шимтгэл; seller-ийн хувь = өглөг
+- Seller НЭГ удаа батлагдана (D4); түр зогсоосон seller-ийн бүтээгдэхүүн далдлагдаж, худалдан авсан эрх
+  ХАДГАЛАГДАНА. Seller-ийн ТТД/РД, дансыг нийтэд ХАРУУЛАХГҮЙ
+- `hasCode` багцад худалдан авахаас өмнө анхааруулга ЗААВАЛ
+- Үнэ `null` = үнийн санал (0₮ БИШ)
+- **4 хэл** mn (нөөц) / en / ru / zh: UI текст кодод бичихгүй — `messages/<хэл>.json`, 4 хэлэнд ИЖИЛ
+  түлхүүр (`tests/i18n.test.ts`). Бүтээгдэхүүний тайлбар mn ЗААВАЛ, бусад байхгүй бол mn
+- Төлбөр / webhook `externalRef`-ээр idempotent; төлсөн мөнгө ХЭЗЭЭ Ч чимээгүй алдагдахгүй
+- «Өнөөдөр» ЗӨВХӨН `ulaanbaatarToday()` (`lib/date.ts`)
+- Схем: `unique()` БИШ `uniqueIndex("…_ux")`; migration `npm run db:generate -- --name <нэр>` PR-д хамт;
+  `DROP TABLE/COLUMN` ХОРИОТОЙ
+- `"use client"` файл `@/lib/db` татдаг модулийг import хийхгүй — цэвэр логик DB импортгүй файлд
+- Нууц (QPay key, platform token) лог/алдаа/client-д ХЭЗЭЭ Ч гарахгүй
+- Нээлттэй асуултыг (`docs/00-proposal.md` §5) кодод ТААХГҮЙ — product owner-оос асууна
