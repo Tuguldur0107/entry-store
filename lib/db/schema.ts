@@ -39,6 +39,15 @@ export const sellers = pgTable(
     status: text("status").notNull().default("pending"),
     approvedAt: timestamp("approved_at", { withTimezone: true }),
     approvedBy: text("approved_by"),
+    /** Хүсэлт өгөх үеийн Entry байгууллагын нэр (snapshot). */
+    entryOrgName: text("entry_org_name"),
+    /** Entry багийн холбогдох хаяг — нийтэд ХАРУУЛАХГҮЙ. */
+    contactEmail: text("contact_email"),
+    contactPhone: text("contact_phone"),
+    /** Хүсэлтийн тайлбар: юу зарах гэж байгаа. */
+    applicationNote: text("application_note"),
+    /** Entry багийн шийдвэрийн тэмдэглэл (түр зогсоосон шалтгаан г.м.). */
+    reviewNote: text("review_note"),
     payoutBankName: text("payout_bank_name"),
     payoutAccountNo: text("payout_account_no"),
     createdAt: createdAt(),

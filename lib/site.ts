@@ -7,3 +7,8 @@ export const ENTRY_APP_URL = trim(process.env.ENTRY_APP_URL || "https://app.entr
 export const LOGIN_URL = `${ENTRY_APP_URL}/login`;
 export const COMPANY_LEGAL_NAME = "Гарааны Хос Хас Технологи ХХК";
 export const THEME_STORAGE_KEY = "entry-store-theme";
+
+/** Redirect-ийн суурь — production-д ТОГТМОЛ STORE_URL (proxy-ийн ард request.url дотоод хост байж болно). */
+export function baseUrl(request: Request): string {
+  return process.env.NODE_ENV === "production" ? STORE_URL : new URL(request.url).origin;
+}

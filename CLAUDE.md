@@ -19,6 +19,14 @@ CSS Modules + `--site-*` токен (entry.mn-ийн дизайны систем
 - **IFRS 15 ≠ татвар**: Entry нь агент → орлого = шимтгэл; seller-ийн хувь = өглөг
 - Seller НЭГ удаа батлагдана (D4); түр зогсоосон seller-ийн бүтээгдэхүүн далдлагдаж, худалдан авсан эрх
   ХАДГАЛАГДАНА. Seller-ийн ТТД/РД, дансыг нийтэд ХАРУУЛАХГҮЙ
+- **Нэвтрэлт = «Entry-ээр нэвтрэх»** (`lib/auth/`, core `docs/dev/store-sso.md`): нууц үг, тусдаа бүртгэл ҮГҮЙ; core-оос
+  ЗӨВХӨН хэн болохыг батлах шифрлэсэн мэдэгдэл авна (token БИШ — store core-ийн өгөгдөлд хүрэхгүй); callback нь
+  нууц + хугацаа + state (httpOnly cookie)-ийг шалгаж унавал сесс ҮҮСЭХГҮЙ; `next` зөвхөн дотоод зам (`safeNextPath`);
+  сесс = шифрлэсэн httpOnly cookie; `lib/auth/sso-token.ts` = core `lib/store-sso/token.ts`-ийн ИЖИЛ хуулбар
+- **Seller-ийн хүсэлт** (`lib/seller/`): шалгалт ЗӨВХӨН `validateApplication` (ЦЭВЭР); хэрэглэгч бүрд НЭГ seller;
+  хувь хүний РД-г хүсэлтэд АВАХГҮЙ; төлөв ЗӨВХӨН `SELLER_TRANSITIONS`-ээр, бичилт уншсан төлөвтөө нөхцөлтэй;
+  батлах / зогсоох ЗӨВХӨН platform API (`/api/platform/sellers`, Bearer `STORE_PLATFORM_API_KEY`, Entry Console) —
+  store дотор админ эрх ҮҮСГЭХГҮЙ; зогсооход шалтгаан ЗААВАЛ
 - `hasCode` багцад худалдан авахаас өмнө анхааруулга ЗААВАЛ
 - Үнэ `null` = үнийн санал (0₮ БИШ)
 - **Дизайн = entry.mn-тэй НЭГ систем** (`docs/design.md`): өнгө/фонт/зай ЗӨВХӨН `styles/site-tokens.css`-ийн

@@ -378,3 +378,105 @@ a.languageOption,
     transition: none;
   }
 }
+
+/* ───────────── Seller — хүсэлтийн форм, төлөв ───────────── */
+.sellerPage {
+  display: grid;
+  gap: var(--site-space-xl);
+  padding-block: var(--site-space-lg) var(--site-space-3xl);
+}
+.kindSet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-2xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.kindSet legend {
+  margin-bottom: var(--site-space-2xs);
+  padding: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.kindOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  min-height: 40px;
+  padding: 0 var(--site-space-sm);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.kindOption:has(input:checked) {
+  border-color: var(--site-ink);
+}
+.kindOption input {
+  accent-color: var(--site-ink);
+}
+.fieldHint {
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+}
+.fieldError {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: var(--site-text-xs);
+  font-weight: 600;
+}
+.fieldError::before {
+  content: "! ";
+}
+.statusCard {
+  display: grid;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+}
+.statusCard dl {
+  display: grid;
+  margin: 0;
+}
+.statusCard dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+  padding-block: var(--site-space-xs);
+  border-top: 1px solid var(--site-rule-2);
+  font-size: var(--site-text-sm);
+}
+.statusCard dt {
+  color: var(--site-muted);
+}
+.statusCard dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.navUser {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-muted);
+  font: inherit;
+  font-size: var(--site-text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.linkButton:hover {
+  color: var(--site-ink);
+}

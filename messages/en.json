@@ -13,7 +13,9 @@
     "language": "Choose language",
     "theme": "Dark / light mode",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "seller": "My seller account",
+    "logout": "Sign out"
   },
   "home": {
     "title": "The store for accounting AI skills and extensions.",
@@ -86,13 +88,65 @@
     "what2": "Entry reports, charts of accounts, posting rules and integrations.",
     "what3Title": "Development",
     "what3": "Custom development — priced by agreement.",
-    "cta": "Contact us",
-    "closing": "Seller sign-up opens soon. Get in touch to start early."
+    "cta": "Become a seller",
+    "closing": "Send your application with your Entry account."
   },
   "footer": {
     "entry": "Entry Accounting",
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact"
+  },
+  "seller": {
+    "title": "Become a seller",
+    "loginLead": "Sign in with your Entry account to send a seller application.",
+    "login": "Sign in with Entry",
+    "contact": "Contact us",
+    "applyLead": "Fill in your details and submit. Once the Entry team approves, you can publish products.",
+    "legalName": "Legal name",
+    "reason": "Reason",
+    "signedInAs": "{name} · {org}",
+    "form": {
+      "kind": "Seller type",
+      "company": "Company",
+      "individual": "Individual",
+      "displayName": "Name shown in the store",
+      "displayNameHint": "Buyers will see this name.",
+      "legalNameCompany": "Company legal name",
+      "legalNameIndividual": "Full name",
+      "registerNo": "Company registration number",
+      "vatPayer": "VAT payer",
+      "contactEmail": "Contact email",
+      "contactPhone": "Phone",
+      "note": "What will you sell?",
+      "noteHint": "Briefly describe your products.",
+      "submit": "Send application",
+      "sending": "Sending…"
+    },
+    "errors": {
+      "required": "Required",
+      "invalid": "Invalid format",
+      "tooLong": "Too long",
+      "login": "Please sign in again.",
+      "server": "Could not save. Please try again."
+    },
+    "status": {
+      "pending": {
+        "label": "Under review",
+        "title": "Application received",
+        "body": "The Entry team is reviewing your details. The decision will appear on this page."
+      },
+      "approved": {
+        "label": "Verified",
+        "title": "You are a verified seller",
+        "body": "Product publishing opens soon."
+      },
+      "suspended": {
+        "label": "Suspended",
+        "title": "Account suspended",
+        "body": "Contact the Entry team for details."
+      }
+    },
+    "logout": "Sign out"
   }
 }

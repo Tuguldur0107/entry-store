@@ -2,18 +2,19 @@
 
 // Header — entry.mn-тэй ижил бүтэн өргөнтэй бар. ≤ 1023px: холбоосууд нуугдаж «Цэс» → sheet.
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { ENTRY_SITE_URL, LOGIN_URL } from "@/lib/site";
+import { ENTRY_SITE_URL } from "@/lib/site";
 import BrandMark from "./BrandMark";
 import LocaleSwitcher from "./LocaleSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import s from "./site.module.css";
+import st from "./store.module.css";
 
 const ITEMS = [{ href: "/", key: "catalog" }] as const;
 
-export default function SiteNav() {
+export default function SiteNav({ userName }: { userName: string | null }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [state, setState] = useState({ open: false, at: pathname });
@@ -29,6 +30,18 @@ export default function SiteNav() {
   }, [open, pathname]);
 
   const current = (href: string) => (pathname === href ? "page" : undefined);
+  const locale = useLocale();
+  // Нэвтрэлт store-ийн өөрийн урсгалаар (Entry-ийн зөвшөөрлийн хуудас) — буцаж энэ хуудсанд ирнэ.
+  const loginHref = `/api/auth/login?next=${encodeURIComponent(`/${locale}${pathname === "/" ? "" : pathname}`)}`;
+  const account = userName ? (
+    <Link href="/seller" className={`${s.navLogin} ${st.navUser}`} title={t("seller")}>
+      {userName}
+    </Link>
+  ) : (
+    <a href={loginHref} className={s.navLogin}>
+      {t("login")}
+    </a>
+  );
 
   return (
     <>
@@ -53,9 +66,7 @@ export default function SiteNav() {
           <div className={s.navActions}>
             <LocaleSwitcher label={t("language")} />
             <ThemeToggle label={t("theme")} />
-            <a href={LOGIN_URL} className={s.navLogin}>
-              {t("login")}
-            </a>
+            {account}
             <Link href="/sell" className={`${s.btn} ${s.btnSmall}`}>
               {t("sell")}
             </Link>
@@ -83,7 +94,12 @@ export default function SiteNav() {
         </Link>
         <a href={ENTRY_SITE_URL}>{t("entrySite")}</a>
         <div className={s.sheetRule} aria-hidden="true" />
-        <a href={LOGIN_URL}>{t("login")}</a>
+        {userName ? <Link href="/seller">{t("seller")}</Link> : <a href={loginHref}>{t("login")}</a>}
+        {userName ? (
+          <form method="post" action="/api/auth/logout">
+            <button type="submit" className={st.linkButton}>{t("logout")}</button>
+          </form>
+        ) : null}
         <LocaleSwitcher label={t("language")} mobile />
         <ThemeToggle label={t("theme")} labelled className={s.sheetTheme} />
       </div>
