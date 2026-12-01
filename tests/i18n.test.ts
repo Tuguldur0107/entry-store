@@ -24,3 +24,13 @@ test("Бүтээгдэхүүн бүр монгол тайлбартай, slug д
     slugs.add(p.slug);
   }
 });
+
+test("Бүтээгдэхүүний агуулга 4 хэлэнд ижил бүтэцтэй (includes / steps / faq-ийн тоо)", () => {
+  for (const p of SEED_PRODUCTS) {
+    const shape = (l: (typeof LOCALES)[number]) => {
+      const c = p.texts[l]?.content;
+      return [c?.includes?.length ?? 0, c?.steps?.length ?? 0, c?.faq?.length ?? 0];
+    };
+    for (const l of LOCALES) assert.deepEqual(shape(l), shape("mn"), `${p.slug} ${l}`);
+  }
+});

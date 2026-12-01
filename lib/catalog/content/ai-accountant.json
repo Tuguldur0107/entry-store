@@ -1,0 +1,174 @@
+{
+  "mn": {
+    "name": "AI нягтлан",
+    "summary": "Өөрийн ChatGPT эсвэл Claude-оо Монголын нягтлан бодох бүртгэл, татварын мэдлэгтэй болго.",
+    "description": "Мэдлэгийн санг өөрийн AI-д MCP-ээр холбоход л хангалттай. Асуултад тань эх сурвалжийн ишлэлтэй хариулна. Entry систем ашиглах шаардлагагүй.",
+    "content": {
+      "includes": [
+        "IFRS стандартын тайлбар",
+        "Монголын татвар: НӨАТ, ААНОАТ, ХХОАТ",
+        "Цалин, НДШ-ийн тооцоолол",
+        "Журналын бичилт, сар хаалтын урсгал",
+        "Хариулт бүрд эх сурвалжийн ишлэл",
+        "24 цаг үнэгүй туршилт"
+      ],
+      "steps": [
+        {
+          "title": "Бүртгүүлнэ",
+          "body": "Entry дээр бүртгэл үүсгэнэ. Туршилт тэр даруй эхэлнэ."
+        },
+        {
+          "title": "AI-даа холбоно",
+          "body": "Тохиргооны хуудаснаас холбоосыг хуулж ChatGPT эсвэл Claude-ийн connector-т нэмнэ."
+        },
+        {
+          "title": "Асууна",
+          "body": "Нягтлан бодох, татварын асуултаа өөрийн AI-аас асууна. Хариулт мэдлэгийн сангийн хэсгийг ишилнэ."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Entry Accounting систем хэрэглэх ёстой юу?",
+          "a": "Үгүй. AI нягтлан нь тусдаа захиалга — зөвхөн мэдлэгийн сан таны AI-д холбогдоно."
+        },
+        {
+          "q": "Аль AI-тай ажиллах вэ?",
+          "a": "MCP connector дэмждэг ChatGPT болон Claude-тай."
+        },
+        {
+          "q": "Туршилтын дараа яах вэ?",
+          "a": "Сарын төлбөрөө QPay-ээр төлж сунгана. Автомат суутгал байхгүй."
+        }
+      ]
+    }
+  },
+  "en": {
+    "name": "AI Accountant",
+    "summary": "Give your own ChatGPT or Claude expert knowledge of Mongolian accounting and tax.",
+    "description": "Connect the knowledge base to your own AI via MCP. Answers cite their sources. No Entry accounting subscription required.",
+    "content": {
+      "includes": [
+        "IFRS standards explained",
+        "Mongolian taxes: VAT, CIT, PIT",
+        "Payroll and social insurance calculations",
+        "Journal entry and month-end close workflows",
+        "Source citations on every answer",
+        "24-hour free trial"
+      ],
+      "steps": [
+        {
+          "title": "Sign up",
+          "body": "Create an Entry account. Your trial starts immediately."
+        },
+        {
+          "title": "Connect your AI",
+          "body": "Copy the link from the settings page and add it as a connector in ChatGPT or Claude."
+        },
+        {
+          "title": "Ask",
+          "body": "Ask your AI accounting and tax questions. Answers cite sections of the knowledge base."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to use Entry Accounting?",
+          "a": "No. AI Accountant is a separate subscription — only the knowledge base connects to your AI."
+        },
+        {
+          "q": "Which AI does it work with?",
+          "a": "ChatGPT and Claude, wherever MCP connectors are supported."
+        },
+        {
+          "q": "What happens after the trial?",
+          "a": "You renew monthly by paying with QPay. Nothing is charged automatically."
+        }
+      ]
+    }
+  },
+  "ru": {
+    "name": "AI-бухгалтер",
+    "summary": "Научите свой ChatGPT или Claude монгольскому бухучёту и налогам.",
+    "description": "Достаточно подключить базу знаний к своему AI через MCP. Ответы содержат ссылки на источники. Подписка на систему Entry не нужна.",
+    "content": {
+      "includes": [
+        "Разъяснения стандартов МСФО",
+        "Налоги Монголии: НДС, налог на прибыль, НДФЛ",
+        "Расчёт зарплаты и соцстрахования",
+        "Проводки и закрытие месяца",
+        "Ссылка на источник в каждом ответе",
+        "24 часа бесплатно"
+      ],
+      "steps": [
+        {
+          "title": "Зарегистрируйтесь",
+          "body": "Создайте аккаунт Entry. Пробный период начнётся сразу."
+        },
+        {
+          "title": "Подключите свой AI",
+          "body": "Скопируйте ссылку со страницы настроек и добавьте её как коннектор в ChatGPT или Claude."
+        },
+        {
+          "title": "Спрашивайте",
+          "body": "Задавайте своему AI вопросы по учёту и налогам. Ответы ссылаются на разделы базы знаний."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужно ли пользоваться Entry Accounting?",
+          "a": "Нет. AI-бухгалтер — отдельная подписка: к вашему AI подключается только база знаний."
+        },
+        {
+          "q": "С каким AI это работает?",
+          "a": "С ChatGPT и Claude, где поддерживаются MCP-коннекторы."
+        },
+        {
+          "q": "Что после пробного периода?",
+          "a": "Вы продлеваете подписку ежемесячно через QPay. Автоматических списаний нет."
+        }
+      ]
+    }
+  },
+  "zh": {
+    "name": "AI 会计师",
+    "summary": "让您自己的 ChatGPT 或 Claude 掌握蒙古国会计与税务知识。",
+    "description": "只需通过 MCP 将知识库连接到您自己的 AI。回答均注明出处。无需订阅 Entry 会计系统。",
+    "content": {
+      "includes": [
+        "IFRS 准则讲解",
+        "蒙古国税务：增值税、企业所得税、个人所得税",
+        "工资与社会保险计算",
+        "会计分录与月末结账流程",
+        "每个回答均注明出处",
+        "免费试用 24 小时"
+      ],
+      "steps": [
+        {
+          "title": "注册",
+          "body": "创建 Entry 账户，试用立即开始。"
+        },
+        {
+          "title": "连接您的 AI",
+          "body": "从设置页面复制链接，在 ChatGPT 或 Claude 中添加为连接器。"
+        },
+        {
+          "title": "提问",
+          "body": "向您的 AI 提出会计和税务问题，回答会引用知识库的相关章节。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "必须使用 Entry Accounting 吗？",
+          "a": "不需要。AI 会计师是独立订阅，仅将知识库连接到您的 AI。"
+        },
+        {
+          "q": "支持哪些 AI？",
+          "a": "支持 MCP 连接器的 ChatGPT 和 Claude。"
+        },
+        {
+          "q": "试用结束后怎么办？",
+          "a": "通过 QPay 按月续费，不会自动扣款。"
+        }
+      ]
+    }
+  }
+}

@@ -6,7 +6,7 @@ Core: `Tuguldur0107/entry-accounting` (түүний CLAUDE.md-ийн нягтл�
 
 ## Технологи
 Next.js 16 App Router · TypeScript · next-intl (хэл URL-д) · Drizzle + PostgreSQL (store-ийн ӨӨРИЙН DB) ·
-Tailwind 4 · тест `node:test` + tsx.
+CSS Modules + `--site-*` токен (entry.mn-ийн дизайны систем) · тест `node:test` + tsx.
 
 ## Хатуу дүрэм
 - **Core-ийн DB-д ХЭЗЭЭ Ч шууд хандахгүй** — зөвхөн HTTP (platform API Bearer, OAuth). Core-ийн billing
@@ -21,6 +21,11 @@ Tailwind 4 · тест `node:test` + tsx.
   ХАДГАЛАГДАНА. Seller-ийн ТТД/РД, дансыг нийтэд ХАРУУЛАХГҮЙ
 - `hasCode` багцад худалдан авахаас өмнө анхааруулга ЗААВАЛ
 - Үнэ `null` = үнийн санал (0₮ БИШ)
+- **Дизайн = entry.mn-тэй НЭГ систем** (`docs/design.md`): өнгө/фонт/зай ЗӨВХӨН `styles/site-tokens.css`-ийн
+  `--site-*` токен (component дотор hex/oklch/font-family бичихгүй); суурь класс `components/site/site.module.css`
+  (entry-landing-ээс хуулсан — тэнд өөрчлөгдвөл энд ХАМТ), store-ийн нэмэлт `store.module.css`; гэрэл + харанхуй
+  хоёр горимд шалгана; 3 тэнцүү багана + икон-дээр-гарчиг карт, emoji, зохиомол тоо/гэрчлэл ХОРИОТОЙ
+- Entry-ийн өөрийн бүтээгдэхүүний агуулгын эх `lib/catalog/content/<slug>.json` (seed deploy бүрд шинэчилнэ)
 - **4 хэл** mn (нөөц) / en / ru / zh: UI текст кодод бичихгүй — `messages/<хэл>.json`, 4 хэлэнд ИЖИЛ
   түлхүүр (`tests/i18n.test.ts`). Бүтээгдэхүүний тайлбар mn ЗААВАЛ, бусад байхгүй бол mn
 - Төлбөр / webhook `externalRef`-ээр idempotent; төлсөн мөнгө ХЭЗЭЭ Ч чимээгүй алдагдахгүй

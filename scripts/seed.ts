@@ -26,9 +26,18 @@ async function main() {
         })
         .onConflictDoNothing({ target: products.slug })
         .returning();
-      if (!row) continue; // аль хэдийн байгаа — хэрэглэгчийн засварыг дарахгүй
+      // Entry-ийн ӨӨРИЙН бүтээгдэхүүний тайлбарын эх нь seed-data — deploy бүрд шинэчилнэ.
+      // (Seller-ийн бүтээгдэхүүн seed-д БАЙХГҮЙ тул тэдний засвар хөндөгдөхгүй.)
+      const productId = row?.id ?? (await tx.select({ id: products.id }).from(products).where(eq(products.slug, p.slug)))[0].id;
       for (const [locale, text] of Object.entries(p.texts)) {
-        await tx.insert(productTranslations).values({ productId: row.id, locale, ...text }).onConflictDoNothing();
+        const values = { name: text.name, summary: text.summary, description: text.description, content: text.content ?? null };
+        await tx
+          .insert(productTranslations)
+          .values({ productId, locale, ...values })
+          .onConflictDoUpdate({
+            target: [productTranslations.productId, productTranslations.locale],
+            set: { ...values, updatedAt: new Date() },
+          });
       }
     }
 

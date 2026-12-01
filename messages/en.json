@@ -1,20 +1,44 @@
 {
   "meta": {
-    "title": "Entry Store",
-    "description": "AI skills, extensions and custom development for accounting"
+    "title": "Entry Store — AI skills, extensions and development",
+    "description": "AI skills for accounting, Entry extensions and custom development in one place."
   },
   "nav": {
+    "aria": "Main menu",
+    "home": "Entry Store home",
     "catalog": "Products",
     "sell": "Sell",
-    "language": "Language"
+    "entrySite": "Entry Accounting",
+    "login": "Log in",
+    "language": "Choose language",
+    "theme": "Dark / light mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "home": {
-    "title": "Entry Store",
-    "lead": "AI skills, extensions and custom development built by the Entry community.",
-    "empty": "No products yet."
+    "title": "The store for accounting AI skills and extensions.",
+    "lead": "AI skills, extensions and custom development built by Entry and its users. Pick one and connect it to your own ChatGPT, Claude or Entry system.",
+    "browse": "Browse products",
+    "startSelling": "Start selling",
+    "worksWith": "Works with:",
+    "catalogTitle": "Products",
+    "catalogSub": "Every seller is verified by Entry.",
+    "colProduct": "Product",
+    "colType": "Type",
+    "colSeller": "Seller",
+    "colPrice": "Price",
+    "view": "View",
+    "empty": "No products yet.",
+    "sellTitle": "Sell what you built to other accountants.",
+    "sellBody": "The skills and extensions you built while working in Entry are useful to others too. Entry handles payment and receipts.",
+    "sell1": "AI skills, prompts and project instructions",
+    "sell2": "Entry extensions: reports, charts of accounts, integrations",
+    "sell3": "Custom development",
+    "sellCta": "See terms",
+    "closing": "Do your accounting work together with AI."
   },
   "product": {
-    "by": "{seller}",
+    "back": "All products",
     "perMonth": "₮ / month",
     "oneTime": "₮",
     "quote": "Request a quote",
@@ -22,7 +46,14 @@
     "trial": "Start free trial",
     "soon": "Coming soon",
     "hasCode": "This package contains code — review the source before installing.",
-    "back": "All products"
+    "includes": "What's included",
+    "how": "How it works",
+    "faq": "Common questions",
+    "official": "Official Entry product",
+    "verified": "Seller verified by Entry",
+    "payQpay": "Pay with QPay, no automatic charges",
+    "worksWith": "Works with:",
+    "more": "Other products"
   },
   "kinds": {
     "entry_plan": "Subscription",
@@ -31,13 +62,37 @@
     "service": "Development"
   },
   "sell": {
-    "title": "Sell on Entry Store",
-    "lead": "Sell your AI skills, extensions and development services to Entry users.",
-    "commission": "Commission: {rate}%",
-    "step1": "Apply as a seller with your Entry account",
-    "step2": "The Entry team verifies you once",
-    "step3": "Publish products and get paid monthly",
-    "cta": "Become a seller",
-    "soon": "Opening soon"
+    "title": "Sell on Entry Store.",
+    "lead": "Bring your AI skills, extensions and development services to Entry users. Entry collects payment and issues receipts.",
+    "commissionLabel": "Commission",
+    "calcTitle": "Earnings estimate",
+    "calcPrice": "Selling price (VAT included)",
+    "calcVatPayer": "I am a VAT payer",
+    "calcVat": "VAT",
+    "calcCommission": "Entry commission",
+    "calcPayout": "Paid out to you",
+    "calcNote": "An estimate. Commission is calculated on the amount before VAT.",
+    "stepsTitle": "How to start",
+    "step1Title": "Apply",
+    "step1": "Send a seller application with your Entry account.",
+    "step2Title": "Get verified once",
+    "step2": "The Entry team reviews and approves your details. After that you publish products yourself.",
+    "step3Title": "Get paid",
+    "step3": "Buyers pay Entry. You receive the amount after commission.",
+    "whatTitle": "What you can sell",
+    "what1Title": "AI skills",
+    "what1": "Skills, prompts and project instructions for Claude and ChatGPT.",
+    "what2Title": "Extensions",
+    "what2": "Entry reports, charts of accounts, posting rules and integrations.",
+    "what3Title": "Development",
+    "what3": "Custom development — priced by agreement.",
+    "cta": "Contact us",
+    "closing": "Seller sign-up opens soon. Get in touch to start early."
+  },
+  "footer": {
+    "entry": "Entry Accounting",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   }
 }

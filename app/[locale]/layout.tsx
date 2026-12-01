@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
-import { LocaleSwitcher } from "@/components/locale-switcher";
+import { STORE_URL, THEME_STORAGE_KEY } from "@/lib/site";
+import SiteNav from "@/components/site/SiteNav";
+import SiteFooter from "@/components/site/SiteFooter";
+
+import s from "@/components/site/site.module.css";
 import "../globals.css";
+
+// Кирилл хэсгийг урьдчилан ачаална (эс бөгөөс монгол текст fallback фонтоор анивчина).
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "cyrillic"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "cyrillic"] });
+
+// Анхны будалтаас ӨМНӨ сэдвийг тогтооно (анивчихгүй): localStorage → системийн тохиргоо.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -14,36 +25,31 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return {
+    metadataBase: new URL(STORE_URL),
+    title: { default: t("title"), template: "%s · Entry Store" },
+    description: t("description"),
+    openGraph: { siteName: "Entry Store", type: "website", locale },
+  };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("nav");
 
   return (
-    <html lang={locale}>
-      <body className="min-h-screen antialiased">
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
         <NextIntlClientProvider>
-          <header className="border-b border-line">
-            <div className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
-              <Link href="/" className="font-semibold">Entry Store</Link>
-              <nav className="flex gap-4 text-sm">
-                <Link href="/" className="text-muted hover:text-fg">{t("catalog")}</Link>
-                <Link href="/sell" className="text-muted hover:text-fg">{t("sell")}</Link>
-              </nav>
-              <div className="ml-auto"><LocaleSwitcher label={t("language")} /></div>
-            </div>
-          </header>
-          <main className="mx-auto max-w-5xl px-4 py-10">{children}</main>
+          <div className={s.site}>
+            <SiteNav />
+            <main className={s.main}>{children}</main>
+            <SiteFooter />
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

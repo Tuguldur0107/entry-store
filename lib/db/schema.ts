@@ -9,6 +9,7 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -85,6 +86,8 @@ export const productTranslations = pgTable(
     name: text("name").notNull(),
     summary: text("summary").notNull(),
     description: text("description").notNull(),
+    /** ProductContent (lib/catalog/types.ts): includes / steps / faq. */
+    content: jsonb("content"),
     updatedAt: updatedAt(),
   },
   (t) => [uniqueIndex("product_translations_locale_ux").on(t.productId, t.locale)]

@@ -1,0 +1,1611 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Split Studio / Workbench / Narrative Workflow / Long Document / Conversational FAQ (хуудсаар, design.md § Macrostructure family) · design-system: design.md · designed-as-app
+ * nav: N5 floating pill · footer: Ft5 statement · theme: custom (--site-* токен, src/styles/site-tokens.css)
+ * pre-emit critique: P5 H4 E4 S4 R5 V4
+ *
+ * entry.mn маркетингийн бүх хуудсын НИЙТЛЭГ хэв маяг. Өнгө, фонт, зай ЗӨВХӨН var(--site-*).
+ */
+
+/* ───────────── Хуудасны жааз ───────────── */
+.site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--site-ink);
+  background: var(--site-paper);
+  font-family: var(--site-font-body);
+  font-size: var(--site-text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.site :focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 2px;
+  border-radius: var(--site-radius-input);
+}
+.main {
+  flex: 1 0 auto;
+  /* Fixed pill nav-ийн доор контент эхэлнэ */
+  padding-block-start: calc(var(--site-nav-height) + var(--site-space-lg));
+}
+.main [id] {
+  scroll-margin-top: calc(var(--site-nav-height) + var(--site-space-lg));
+}
+.wrap {
+  width: min(var(--site-page-max), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+.narrow {
+  width: min(44rem, calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* ───────────── N5 · Floating pill nav ───────────── */
+/* Header — бүтэн өргөнтэй, дээр наалддаг энгийн бар (2026-09-27: pill-ээс солив) */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--site-nav-height);
+  /* Шилэн: тунгалаг цаас + хүчтэй blur; дээд ирмэгт нарийн гэрэл, доор зөөлөн зураас */
+  border-bottom: 1px solid color-mix(in oklch, var(--site-rule) 70%, transparent);
+  background: color-mix(in oklch, var(--site-paper) 60%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--site-ink) 6%, transparent);
+}
+:global(:root[data-theme="dark"]) .nav {
+  background: color-mix(in oklch, var(--site-paper) 55%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--site-ink) 10%, transparent);
+}
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-lg);
+  height: 100%;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  column-gap: 0.4em;
+  color: var(--site-ink);
+  text-decoration: none;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-md);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wordmark span {
+  font-weight: 400;
+  color: var(--site-ink-2);
+}
+/* Брэнд тэмдэг — favicon (src/app/icon.svg)-тэй ижил: хөх дөрвөлжин, 3 зураас */
+.brandMark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  align-self: center;
+  color: var(--site-accent);
+}
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  margin-inline: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navLinks a {
+  display: inline-block;
+  padding: var(--site-space-2xs) var(--site-space-xs);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--site-dur) var(--site-ease-out), background-color var(--site-dur) var(--site-ease-out);
+}
+.navLinks a:hover {
+  color: var(--site-ink);
+  background: var(--site-paper-2);
+}
+.navLinks a[aria-current="page"] {
+  color: var(--site-ink);
+  background: var(--site-paper-3);
+}
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.languageMenu {
+  position: relative;
+  flex: none;
+}
+.languageTrigger {
+  height: 40px;
+  min-width: 84px;
+  padding: 0 10px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink);
+  background: transparent;
+  font: inherit;
+  font-size: var(--site-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color var(--site-dur) var(--site-ease-out), background-color var(--site-dur) var(--site-ease-out);
+}
+.languageTrigger:hover,
+.languageMenuOpen .languageTrigger {
+  border-color: color-mix(in oklch, var(--site-rule) 55%, var(--site-ink));
+  background: var(--site-paper-2);
+}
+.languageChevron {
+  color: var(--site-ink-2);
+  transition: transform var(--site-dur) var(--site-ease-out);
+}
+.languageMenuOpen .languageChevron {
+  transform: rotate(180deg);
+}
+.languagePopover {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 50;
+  width: 188px;
+  padding: 6px;
+  border: 1px solid var(--site-rule);
+  border-radius: 12px;
+  background: var(--site-paper);
+  box-shadow: var(--site-shadow-pill);
+  animation: languagePopoverIn var(--site-dur) var(--site-ease-out);
+  transform-origin: top right;
+}
+.languageOption {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 9px;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: var(--site-radius-input);
+  color: var(--site-ink);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.languageOption:hover,
+.languageOption[aria-current="true"] {
+  background: var(--site-paper-2);
+}
+.languageCode {
+  color: var(--site-ink);
+  font-size: var(--site-text-xs);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+.languageName {
+  overflow: hidden;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.languageCheck {
+  color: var(--site-accent);
+  opacity: 0;
+}
+.languageOption[aria-current="true"] .languageCheck {
+  opacity: 1;
+}
+@keyframes languagePopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.languageGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--site-space-3xs);
+  padding-top: var(--site-space-2xs);
+  border-top: 1px solid var(--site-rule);
+}
+.languageGrid a {
+  min-height: 36px;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-input);
+  color: var(--site-ink-2);
+  background: transparent;
+  font: inherit;
+  font-size: var(--site-text-xs);
+  font-weight: 650;
+  cursor: pointer;
+}
+.languageGrid a[aria-current="true"] {
+  color: var(--site-ink);
+  border-color: var(--site-accent);
+  background: var(--site-paper-3);
+}
+.navLogin {
+  padding: var(--site-space-2xs) var(--site-space-xs);
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--site-dur) var(--site-ease-out);
+}
+.navLogin:hover {
+  color: var(--site-ink);
+}
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--site-dur) var(--site-ease-out);
+}
+.menuButton:hover {
+  background: var(--site-paper-2);
+}
+.menuButton:active {
+  background: var(--site-paper-3);
+}
+.themeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--site-dur) var(--site-ease-out);
+}
+.themeButton:hover {
+  background: var(--site-paper-2);
+}
+.themeButton:active {
+  background: var(--site-paper-3);
+}
+/* Икон: CSS-ээр л солигдоно (state хэрэггүй, hydration зөрөхгүй) */
+.iconDark,
+:global(:root[data-theme="dark"]) .iconLight {
+  display: none;
+}
+:global(:root[data-theme="dark"]) .iconDark {
+  display: inline-flex;
+}
+.darkOnly,
+:global(:root[data-theme="dark"]) .lightOnly {
+  display: none !important;
+}
+:global(:root[data-theme="dark"]) .darkOnly {
+  display: block !important;
+}
+
+.sheet {
+  position: fixed;
+  inset: calc(var(--site-nav-height) + var(--site-space-2xs)) var(--site-space-sm) auto;
+  z-index: 39;
+  display: none;
+  flex-direction: column;
+  gap: var(--site-space-3xs);
+  padding: var(--site-space-sm);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+  box-shadow: var(--site-shadow-pill);
+}
+.sheetOpen {
+  display: flex;
+}
+.sheet a {
+  display: block;
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border-radius: var(--site-radius-input);
+  color: var(--site-ink);
+  font-size: var(--site-text-md);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sheet a:hover {
+  background: var(--site-paper-2);
+}
+.sheet a[aria-current="page"] {
+  background: var(--site-paper-3);
+}
+.ctaShort {
+  display: none;
+}
+/* Sheet доторх сэдвийн товч — утсан дээр pill-д багтахгүй тул энд */
+.sheetTheme {
+  display: none;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  width: 100%;
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border: 0;
+  border-radius: var(--site-radius-input);
+  color: var(--site-ink);
+  background: transparent;
+  font: inherit;
+  font-size: var(--site-text-md);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.sheetTheme:hover {
+  background: var(--site-paper-2);
+}
+.sheetTheme .iconLight,
+.sheetTheme .iconDark {
+  align-items: center;
+  gap: var(--site-space-2xs);
+}
+.sheetTheme .iconLight,
+:global(:root[data-theme="dark"]) .sheetTheme .iconDark {
+  display: inline-flex;
+}
+.sheetTheme .iconDark,
+:global(:root[data-theme="dark"]) .sheetTheme .iconLight {
+  display: none;
+}
+.sheetRule {
+  height: 1px;
+  margin: var(--site-space-2xs) 0;
+  background: var(--site-rule-2);
+}
+
+/* ───────────── Товч ───────────── */
+.btn,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--site-space-2xs);
+  min-height: 44px;
+  padding: 0 var(--site-space-md);
+  border-radius: var(--site-radius-pill);
+  font-family: var(--site-font-body);
+  font-size: var(--site-text-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--site-dur) var(--site-ease-out), border-color var(--site-dur) var(--site-ease-out), color var(--site-dur) var(--site-ease-out);
+}
+.btn {
+  border: 1px solid var(--site-ink);
+  color: var(--site-paper);
+  background: var(--site-ink);
+}
+.btn:hover {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+}
+.btn:active {
+  background: var(--site-ink-2);
+  border-color: var(--site-ink-2);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btnSecondary {
+  border: 1px solid var(--site-rule);
+  color: var(--site-ink);
+  background: transparent;
+}
+.btnSecondary:hover {
+  border-color: var(--site-ink-2);
+  background: var(--site-paper-2);
+}
+.btnSecondary:active {
+  background: var(--site-paper-3);
+}
+.btnSecondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btnSmall {
+  min-height: 38px;
+  padding: 0 var(--site-space-sm);
+}
+.textLink {
+  color: var(--site-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklch, var(--site-accent) 40%, transparent);
+  transition: text-decoration-color var(--site-dur) var(--site-ease-out);
+}
+.textLink:hover {
+  text-decoration-color: var(--site-accent);
+}
+
+/* ───────────── Hero — хоёр багана (гарчиг зүүн, лид баруун) ───────────── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--site-space-xl) var(--site-space-2xl);
+  align-items: end;
+  padding-block: var(--site-space-2xl) var(--site-space-3xl);
+}
+.hero h1,
+.pageTitle {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+/* Урт гарчиг (51–90 тэмдэгт) — нэг шат жижиг */
+/* Урт гарчигтай hero: гарчиг + лого бүтэн өргөнөөр (3 мөр), доор нь лид ↔ үйлдэл */
+.h1Long {
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 3.75rem);
+  max-width: 30ch;
+}
+.heroLead {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--site-space-lg);
+}
+.heroWide {
+  align-items: start;
+  row-gap: var(--site-space-xl);
+}
+.heroWide .lead {
+  max-width: 56ch;
+  font-size: var(--site-text-lg);
+}
+.heroWide .heroSide {
+  align-content: start;
+}
+/* AI логоны мөр */
+.aiLogos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-2xs) var(--site-space-sm);
+}
+.aiLogosLabel {
+  flex-basis: auto;
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.aiLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  min-height: 36px;
+  padding: 0 var(--site-space-sm);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--site-dur) var(--site-ease-out), background-color var(--site-dur) var(--site-ease-out);
+}
+.aiLogo svg {
+  width: 18px;
+  height: 18px;
+}
+.aiLogo:hover {
+  border-color: var(--site-ink-2);
+  background: var(--site-paper-2);
+}
+.aiMark {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  color: var(--site-ink-2);
+}
+/* Hero-ийн ард зөөлөн гэрэл (accent, ≤ 5 %) */
+.heroStage {
+  position: relative;
+  isolation: isolate;
+}
+/* Hero-гийн дэвсгэр зураг — ЗӨВХӨН hero: light `hero-light.webp` (хөх долгион), dark
+   `hero-dark.webp` (ягаан долгион). Header-ийн ард болон main-ий дээд зайг ч хамарч хатуу
+   ирмэг үлдэхгүй; доошоо цаас руу уусна — бичвэр уншигдана. Хуудас бүхэлдээ БИШ. */
+.heroStage::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * (var(--site-nav-height) + var(--site-space-lg)));
+  right: 0;
+  left: 0;
+  height: calc(100% + var(--site-nav-height) + var(--site-space-lg));
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in oklch, var(--site-paper) 15%, transparent) 40%, var(--site-paper) 100%),
+    url("/landing/hero-light.webp") center / cover no-repeat;
+}
+/* Зөвхөн ЗУРГИЙГ солино — `background` товчлол бичвэл доорх `background-attachment: fixed`-ийг
+   (өндөр specificity-гээр) дарж, dark-д дэвсгэр гүйлгэгдэнэ (2026-09-27-нд live-д илэрсэн). */
+:global(:root[data-theme="dark"]) .heroStage::before {
+  /* Dark зураг тод тул бичвэрийн ард бага зэрэг бараан давхарга (уншигдах байдал) */
+  background-image:
+    linear-gradient(to bottom, color-mix(in oklch, var(--site-paper) 30%, transparent) 25%, color-mix(in oklch, var(--site-paper) 55%, transparent) 60%, var(--site-paper) 100%),
+    url("/landing/hero-dark.webp");
+}
+/* Зураг хөдөлгөөнгүй — контент дээгүүр нь урсна (parallax-ийн зөөлөн хувилбар). Градиент
+   давхарга элементтэйгээ гүйлгэнэ (scroll), зөвхөн зураг fixed. Хулгана/трекпадтай
+   төхөөрөмжид л: iOS Safari `background-attachment: fixed`-ийг буруу зурдаг (cover хэмжээг
+   viewport-оор биш элементээр авч томруулдаг), reduced-motion-д ч хөдөлгөөнгүй хэвээр. */
+@media (hover: hover) and (pointer: fine) {
+  .heroStage::before {
+    background-attachment: scroll, fixed;
+  }
+}
+.heroSide {
+  display: grid;
+  gap: var(--site-space-md);
+  align-content: end;
+}
+.lead {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-md);
+  line-height: 1.6;
+  max-width: 48ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-xs);
+}
+.fine {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+
+/* Browser mockup — скриншот, видеог жаазална (product owner-ийн сонголт, 2026-09-27) */
+.device {
+  overflow: hidden;
+  border: 1px solid var(--site-rule);
+  border-radius: 14px;
+  background: var(--site-paper-2);
+  box-shadow: var(--site-shadow-device);
+}
+.deviceBar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+  background: var(--site-paper-2);
+}
+.deviceDots {
+  display: flex;
+  gap: 6px;
+}
+.deviceDots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--site-rule);
+}
+.deviceDots span:first-child {
+  background: var(--site-accent);
+}
+.deviceUrl {
+  justify-self: center;
+  width: min(100%, 22rem);
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--site-radius-input);
+  background: var(--site-paper);
+  color: var(--site-muted);
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.device img,
+.device video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--site-ink);
+}
+.device video {
+  aspect-ratio: 16 / 9;
+}
+
+/* Showcase — бүтэн өргөнтэй том видео / скриншот хэсэг */
+.showcaseHead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--site-space-md) var(--site-space-2xl);
+  align-items: end;
+  margin-bottom: var(--site-space-xl);
+}
+.showcaseHead p {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-md);
+  max-width: 52ch;
+}
+
+/* Скриншот — бодит зураг */
+.figure {
+  margin: 0;
+  display: grid;
+  gap: var(--site-space-xs);
+}
+.figure img,
+.figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper-2);
+  box-shadow: var(--site-shadow-figure);
+}
+.figure figcaption {
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+
+/* ───────────── Хэсэг, гарчиг ───────────── */
+.section {
+  padding-block: var(--site-space-3xl);
+  border-top: 1px solid var(--site-rule-2);
+}
+.sectionTight {
+  padding-block: var(--site-space-2xl);
+  border-top: 1px solid var(--site-rule-2);
+}
+.h2 {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-3xl);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.h3 {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sub {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-md);
+  max-width: 56ch;
+}
+
+/* Диптих — Split Studio */
+.diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--site-space-xl) var(--site-space-2xl);
+  align-items: start;
+}
+.diptychReverse > :first-child {
+  order: 2;
+}
+.diptychCopy {
+  display: grid;
+  gap: var(--site-space-md);
+  align-content: start;
+  position: sticky;
+  top: calc(var(--site-nav-height) + var(--site-space-lg));
+}
+.diptychCopy p {
+  margin: 0;
+  color: var(--site-ink-2);
+  max-width: 44ch;
+}
+
+/* ───────────── Хүснэгт ───────────── */
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--site-text-sm);
+}
+.table th,
+.table td {
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  color: var(--site-muted);
+  font-weight: 500;
+  font-size: var(--site-text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table tbody th {
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.table td:first-child {
+  color: var(--site-ink);
+  font-weight: 500;
+}
+.table tr:last-child td,
+.table tr:last-child th {
+  border-bottom: 0;
+}
+.mono {
+  font-family: var(--site-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.statusLive {
+  color: var(--site-good);
+}
+.statusSoon {
+  color: var(--site-muted);
+}
+
+/* Тодорхойлолтын жагсаалт — модуль */
+.defList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--site-space-xl);
+  margin: 0;
+}
+.defList > div {
+  display: grid;
+  gap: var(--site-space-3xs);
+  padding-block: var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.defList dt {
+  font-weight: 600;
+  color: var(--site-ink);
+}
+.defList dd {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.defListSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Жишээ хүсэлт — статик бичвэр, chat chrome БИШ */
+.exchange {
+  display: grid;
+  gap: var(--site-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exchange li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 0;
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.exchange li:last-child {
+  border-bottom: 0;
+}
+.exchange small {
+  display: block;
+  margin-bottom: var(--site-space-3xs);
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.exchange q {
+  quotes: "«" "»";
+  color: var(--site-ink);
+}
+.exchange strong {
+  display: block;
+  font-weight: 600;
+}
+.exchange span {
+  color: var(--site-good);
+  font-size: var(--site-text-sm);
+}
+
+/* Хяналтын гурван мөр */
+.plain {
+  display: grid;
+  gap: var(--site-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plain li {
+  display: grid;
+  gap: var(--site-space-3xs);
+  padding-block-end: var(--site-space-md);
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.plain li:last-child {
+  border-bottom: 0;
+  padding-block-end: 0;
+}
+.plain strong {
+  font-weight: 600;
+}
+.plain p {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+
+/* ───────────── Үнэ ───────────── */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--site-space-md);
+}
+.plansTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.plansFour {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+}
+.planFeatured {
+  border-color: var(--site-ink);
+}
+.planHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+}
+.planName {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.planTrial {
+  color: var(--site-good);
+  font-size: var(--site-text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--site-space-2xs);
+}
+.planPrice strong {
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.planPrice span {
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.planSummary {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.planAudience {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+}
+.planList {
+  display: grid;
+  gap: var(--site-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--site-text-sm);
+}
+.planList li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--site-space-2xs);
+  align-items: start;
+}
+.planList li svg {
+  margin-top: 4px;
+  color: var(--site-ink-2);
+}
+.planList .excluded {
+  display: block;
+  color: var(--site-muted);
+}
+.planCta {
+  margin-top: auto;
+}
+
+/* ───────────── Narrative Workflow — шат ───────────── */
+.steps {
+  display: grid;
+  gap: 0;
+  counter-reset: none;
+}
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--site-space-sm) var(--site-space-2xl);
+  padding-block: var(--site-space-xl);
+  border-top: 2px solid var(--site-ink);
+}
+.step:first-child {
+  border-top-width: 2px;
+}
+.stepLabel {
+  display: grid;
+  gap: var(--site-space-2xs);
+  align-content: start;
+}
+.stepNumber {
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-sm);
+  color: var(--site-muted);
+  letter-spacing: 0.02em;
+}
+.stepBody {
+  display: grid;
+  gap: var(--site-space-sm);
+  align-content: start;
+}
+.stepBody p {
+  margin: 0;
+  color: var(--site-ink-2);
+  max-width: 60ch;
+}
+.checkList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--site-space-2xs) var(--site-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--site-text-sm);
+  color: var(--site-ink-2);
+}
+.checkList li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: var(--site-space-2xs);
+  align-items: start;
+}
+.checkList li svg {
+  margin-top: 4px;
+  color: var(--site-ink-2);
+}
+.note {
+  display: grid;
+  gap: var(--site-space-2xs);
+  padding: var(--site-space-sm) var(--site-space-md);
+  border-left: 2px solid var(--site-rule);
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.note strong {
+  color: var(--site-ink);
+}
+.note p {
+  margin: 0;
+}
+
+/* ───────────── Principles Grid — /security ───────────── */
+/* 6 дүрэм, 2 багана; мөр бүр дээрээ бэхэн зураастай (Narrative Workflow-ийн шаттай нэг гэр бүл).
+   Дугаар = шатны дугаарын байрлал (Geist Mono-гийн зөвшөөрөгдсөн 2 байрлалын нэг). */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--site-space-2xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rule {
+  display: grid;
+  gap: var(--site-space-sm);
+  align-content: start;
+  padding-block: var(--site-space-lg) var(--site-space-xl);
+  border-top: 2px solid var(--site-ink);
+}
+.ruleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+}
+.ruleIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--site-radius-card);
+  background: var(--site-accent-soft);
+  color: var(--site-accent);
+}
+.rule p {
+  margin: 0;
+  color: var(--site-ink-2);
+  max-width: 44ch;
+}
+.rulesHead {
+  display: grid;
+  gap: var(--site-space-sm);
+  margin-bottom: var(--site-space-xl);
+}
+
+/* ───────────── Long Document — prose ───────────── */
+.prose {
+  font-size: var(--site-text-md);
+  line-height: 1.7;
+  color: var(--site-ink);
+}
+.prose > * {
+  min-width: 0;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--site-space-md);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+.prose li + li {
+  margin-top: var(--site-space-2xs);
+}
+.prose h2 {
+  margin: var(--site-space-xl) 0 var(--site-space-sm);
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose b,
+.prose strong {
+  font-weight: 600;
+}
+.prose a {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.meta {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.pageHead {
+  display: grid;
+  gap: var(--site-space-md);
+  padding-block: var(--site-space-xl) var(--site-space-2xl);
+}
+
+/* ───────────── Conversational FAQ ───────────── */
+.faqGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--site-space-md) var(--site-space-2xl);
+  padding-block: var(--site-space-xl);
+  border-top: 1px solid var(--site-rule);
+}
+.faqList {
+  display: grid;
+}
+.faqItem {
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.faqItem:last-child {
+  border-bottom: 0;
+}
+.faqItem summary {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-sm) 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--site-ink);
+}
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+.faqItem summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5em;
+  text-align: right;
+  color: var(--site-muted);
+  font-weight: 400;
+}
+.faqItem[open] summary::after {
+  content: "−";
+}
+.faqItem summary:hover {
+  color: var(--site-accent);
+}
+.faqItem p {
+  margin: 0 0 var(--site-space-md);
+  max-width: 62ch;
+  color: var(--site-ink-2);
+}
+
+/* ───────────── Хаалтын CTA мөр ───────────── */
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--site-space-md);
+  align-items: center;
+  padding-block: var(--site-space-2xl);
+  border-top: 1px solid var(--site-rule-2);
+}
+.closing p {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* ───────────── Ft5 · Statement footer ───────────── */
+/* Footer — нэг мөр (Ft2). Statement мөрийг 2026-09-27-нд хасав. */
+.footer {
+  padding-block: var(--site-space-xl);
+  border-top: 1px solid var(--site-rule);
+}
+.footerLine {
+  margin: 0 0 var(--site-space-xl);
+  font-family: var(--site-font-display);
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  max-width: 30ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.footerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--site-space-2xs) var(--site-space-md);
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.footerMeta a,
+.footerMeta button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-ink-2);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--site-dur) var(--site-ease-out);
+}
+.footerMeta a:hover,
+.footerMeta button:hover {
+  color: var(--site-ink);
+}
+.footerSocial {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-xs);
+  align-self: center;
+}
+.footerSocial a {
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.125rem;
+}
+.footerSocial a:focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.footerCopy {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ───────────── Contact ───────────── */
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--site-space-md);
+  margin-bottom: var(--site-space-3xl);
+}
+.contactCard {
+  display: grid;
+  gap: var(--site-space-sm);
+  align-content: start;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+}
+.contactCard p {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.qr {
+  margin: 0;
+  display: grid;
+  gap: var(--site-space-2xs);
+  justify-items: start;
+}
+.qrImage {
+  width: 148px;
+  height: 148px;
+  padding: var(--site-space-2xs);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+}
+.qrImage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qr figcaption {
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+}
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 1279px) {
+  .plansFour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ctaLong {
+    display: none;
+  }
+  .ctaShort {
+    display: inline;
+  }
+}
+@media (max-width: 1023px) {
+  .navLinks,
+  .navLogin {
+    display: none;
+  }
+  .navActions .languageMenu {
+    display: none;
+  }
+  .menuButton {
+    display: inline-flex;
+  }
+  .navInner {
+    gap: var(--site-space-sm);
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-block: var(--site-space-xl) var(--site-space-2xl);
+  }
+  .heroSide {
+    align-content: start;
+  }
+  .diptych,
+  .diptychReverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .diptychReverse > :first-child {
+    order: 0;
+  }
+  .diptychCopy {
+    position: static;
+  }
+  .step,
+  .faqGroup,
+  .showcaseHead {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plansTwo,
+  .plansFour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .deviceUrl {
+    display: none;
+  }
+  .deviceBar {
+    grid-template-columns: 1fr;
+    height: 32px;
+  }
+  .device {
+    border-radius: 10px;
+  }
+  .defList,
+  .checkList,
+  .contactGrid,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exchange li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--site-space-2xs);
+  }
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section {
+    padding-block: var(--site-space-2xl);
+  }
+  .footerCopy {
+    margin-left: 0;
+  }
+}
+@media (max-width: 479px) {
+  .navActions .themeButton {
+    display: none;
+  }
+  .sheetTheme {
+    display: flex;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions .btn,
+  .actions .btnSecondary {
+    width: 100%;
+  }
+  .navActions .btnSmall {
+    padding: 0 var(--site-space-xs);
+  }
+}
+/* Гүйлгэхэд гарч ирэх (Reveal.tsx) — зөвхөн JS ачаалагдсан үед */
+:global(:root[data-motion="on"]) [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 520ms var(--site-ease-out), transform 520ms var(--site-ease-out);
+}
+:global(:root[data-motion="on"]) [data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .languagePopover {
+    animation: none;
+  }
+  :global(:root[data-motion="on"]) [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .site *,
+  .site *::before,
+  .site *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ───────────── Хүсэлтийн маягт — /self-hosted ───────────── */
+/* Диптихийн нэг тал. Талбар бүр 44px (CTA-тай ижил өндөр), хүрээ --site-rule, focus шилжилтгүй. */
+.form {
+  display: grid;
+  gap: var(--site-space-sm);
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper-2);
+  min-width: 0;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--site-space-sm);
+}
+.formWide {
+  grid-column: 1 / -1;
+}
+.field {
+  display: grid;
+  gap: var(--site-space-3xs);
+  min-width: 0;
+  font-size: var(--site-text-sm);
+  color: var(--site-ink-2);
+}
+.fieldInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--site-space-xs);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-input);
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font: inherit;
+  font-size: var(--site-text-base);
+  transition: border-color var(--site-dur) var(--site-ease-out);
+}
+textarea.fieldInput {
+  min-height: 96px;
+  padding: var(--site-space-xs);
+  resize: vertical;
+}
+.fieldInput:hover {
+  border-color: var(--site-ink-2);
+}
+.fieldInput:focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 1px;
+  transition: none;
+}
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.formStatus {
+  margin: 0;
+  font-size: var(--site-text-sm);
+  color: var(--site-ink-2);
+}
+.formStatusOk {
+  color: var(--site-good);
+}
+.formCheck {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--site-space-2xs);
+  align-items: start;
+  font-size: var(--site-text-sm);
+  color: var(--site-ink-2);
+}
+.formCheck input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--site-ink);
+}
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form {
+    padding: var(--site-space-sm);
+  }
+}
+.checkListSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
