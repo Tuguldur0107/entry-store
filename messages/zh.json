@@ -13,7 +13,9 @@
     "language": "选择语言",
     "theme": "深色 / 浅色模式",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "closeMenu": "关闭菜单",
+    "seller": "我的卖家账户",
+    "logout": "退出"
   },
   "home": {
     "title": "会计 AI 技能与扩展商店。",
@@ -86,13 +88,65 @@
     "what2": "Entry 报表、会计科目表、过账规则和集成。",
     "what3Title": "开发服务",
     "what3": "定制开发——价格面议。",
-    "cta": "联系我们",
-    "closing": "卖家注册即将开放。想提前开始，请联系我们。"
+    "cta": "成为卖家",
+    "closing": "使用 Entry 账户提交申请。"
   },
   "footer": {
     "entry": "Entry Accounting",
     "privacy": "隐私",
     "terms": "条款",
     "contact": "联系"
+  },
+  "seller": {
+    "title": "成为卖家",
+    "loginLead": "使用 Entry 账户登录以提交卖家申请。",
+    "login": "使用 Entry 登录",
+    "contact": "联系我们",
+    "applyLead": "填写资料并提交。Entry 团队审核通过后即可发布产品。",
+    "legalName": "正式名称",
+    "reason": "原因",
+    "signedInAs": "{name} · {org}",
+    "form": {
+      "kind": "卖家类型",
+      "company": "公司",
+      "individual": "个人",
+      "displayName": "商店中显示的名称",
+      "displayNameHint": "买家将看到此名称。",
+      "legalNameCompany": "公司正式名称",
+      "legalNameIndividual": "姓名",
+      "registerNo": "公司注册号",
+      "vatPayer": "增值税纳税人",
+      "contactEmail": "联系邮箱",
+      "contactPhone": "电话",
+      "note": "您要出售什么？",
+      "noteHint": "请简要介绍您的产品。",
+      "submit": "提交申请",
+      "sending": "提交中…"
+    },
+    "errors": {
+      "required": "必填",
+      "invalid": "格式不正确",
+      "tooLong": "内容过长",
+      "login": "请重新登录。",
+      "server": "保存失败，请重试。"
+    },
+    "status": {
+      "pending": {
+        "label": "审核中",
+        "title": "已收到申请",
+        "body": "Entry 团队正在审核您的资料，结果将显示在此页面。"
+      },
+      "approved": {
+        "label": "已认证",
+        "title": "您已成为认证卖家",
+        "body": "产品发布功能即将开放。"
+      },
+      "suspended": {
+        "label": "已暂停",
+        "title": "账户已暂停",
+        "body": "详情请联系 Entry 团队。"
+      }
+    },
+    "logout": "退出"
   }
 }

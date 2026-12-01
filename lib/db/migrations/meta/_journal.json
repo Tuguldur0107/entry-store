@@ -15,6 +15,13 @@
       "when": 1796104422508,
       "tag": "0001_product_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796124270018,
+      "tag": "0002_seller_application",
+      "breakpoints": true
     }
   ]
 }

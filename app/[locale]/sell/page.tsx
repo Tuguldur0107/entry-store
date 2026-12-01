@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { storeRatesAt } from "@/lib/catalog/load";
 import { ulaanbaatarToday } from "@/lib/date";
-import { ENTRY_SITE_URL } from "@/lib/site";
+import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
 import { SellCalculator } from "@/components/sell-calculator";
 import s from "@/components/site/site.module.css";
@@ -21,7 +21,6 @@ export default async function SellPage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations("sell");
   const rates = await storeRatesAt(ulaanbaatarToday());
-  const contact = `${ENTRY_SITE_URL}/contact`;
 
   return (
     <>
@@ -35,7 +34,7 @@ export default async function SellPage({ params }: { params: Promise<{ locale: s
               <span>{t("commissionLabel")}</span>
             </div>
             <div className={s.actions}>
-              <a href={contact} className={s.btn}>{t("cta")}</a>
+              <Link href="/seller" className={s.btn}>{t("cta")}</Link>
             </div>
           </div>
           <SellCalculator
@@ -87,7 +86,7 @@ export default async function SellPage({ params }: { params: Promise<{ locale: s
 
       <div className={`${s.wrap} ${s.closing}`}>
         <p>{t("closing")}</p>
-        <a href={contact} className={s.btn}>{t("cta")}</a>
+        <Link href="/seller" className={s.btn}>{t("cta")}</Link>
       </div>
     </>
   );
