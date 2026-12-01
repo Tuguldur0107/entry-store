@@ -15,7 +15,8 @@
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "seller": "我的卖家账户",
-    "logout": "退出"
+    "logout": "退出",
+    "library": "我的购买"
   },
   "home": {
     "title": "会计 AI 技能与扩展商店。",
@@ -55,7 +56,19 @@
     "verified": "卖家已通过 Entry 审核",
     "payQpay": "通过 QPay 支付，不自动扣款",
     "worksWith": "支持的 AI：",
-    "more": "其他产品"
+    "more": "其他产品",
+    "download": "下载",
+    "ownedNote": "您已购买此产品。",
+    "ownerNote": "这是您的产品。",
+    "payOnce": "通过 QPay 一次性付款",
+    "checkoutError": {
+      "own_product": "不能购买自己的产品。",
+      "owned": "您已购买此产品。",
+      "gateway": "无法创建付款账单，请重试。",
+      "unavailable": "暂时无法付款。",
+      "not_found": "未找到产品。",
+      "no_price": "此产品价格面议。"
+    }
   },
   "kinds": {
     "entry_plan": "订阅",
@@ -139,7 +152,7 @@
       "approved": {
         "label": "已认证",
         "title": "您已成为认证卖家",
-        "body": "产品发布功能即将开放。"
+        "body": "请在下方添加并发布您的产品。"
       },
       "suspended": {
         "label": "已暂停",
@@ -147,6 +160,65 @@
         "body": "详情请联系 Entry 团队。"
       }
     },
+    "logout": "退出"
+  },
+  "sellerProducts": {
+    "mine": "我的产品",
+    "empty": "您尚未添加产品。",
+    "new": "新产品",
+    "published": "已发布",
+    "hidden": "已隐藏",
+    "hide": "隐藏",
+    "publish": "发布",
+    "form": {
+      "name": "名称",
+      "summary": "简介",
+      "description": "详细说明",
+      "price": "价格（₮，含增值税）",
+      "priceHint": "一次性付款。",
+      "file": "文件",
+      "fileHint": "zip、skill、md、txt、pdf、json · 最大 10 MB",
+      "hasCode": "包含代码（脚本、工具）",
+      "otherLanguages": "其他语言（可选）",
+      "submit": "发布",
+      "sending": "上传中…",
+      "done": "已发布。"
+    },
+    "errors": {
+      "tooLarge": "文件超过 10 MB",
+      "fileType": "不允许此文件类型",
+      "seller": "只有认证卖家可以添加产品。"
+    }
+  },
+  "order": {
+    "title": {
+      "pending": "等待付款",
+      "paid": "付款成功",
+      "failed": "付款未确认",
+      "expired": "账单已过期",
+      "cancelled": "账单已过期",
+      "refunded": "付款已退回"
+    },
+    "scan": "使用银行应用扫描二维码付款。",
+    "qrAlt": "QPay 二维码",
+    "check": "检查付款",
+    "checking": "检查中…",
+    "auto": "付款到账后此页面会自动更新。",
+    "download": "下载",
+    "library": "我的购买",
+    "retry": "重试",
+    "body": {
+      "failed": "付款金额与账单不符，请联系 Entry 团队。",
+      "expired": "请创建新账单后重新付款。如已付款，请联系 Entry 团队。",
+      "refunded": "此订单的付款已退回。"
+    },
+    "ref": "订单编号：{ref}"
+  },
+  "library": {
+    "title": "我的购买",
+    "empty": "您尚未购买任何产品。",
+    "browse": "浏览产品",
+    "download": "下载",
     "logout": "退出"
   }
 }

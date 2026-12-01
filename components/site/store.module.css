@@ -480,3 +480,128 @@ a.languageOption,
 .linkButton:hover {
   color: var(--site-ink);
 }
+
+/* ───────────── Бүтээгдэхүүн оруулах, захиалга, сан ───────────── */
+.fileInput {
+  padding-block: var(--site-space-2xs);
+  font-size: var(--site-text-sm);
+}
+.moreLanguages {
+  border-top: 1px solid var(--site-rule);
+  padding-top: var(--site-space-sm);
+}
+.moreLanguages summary {
+  cursor: pointer;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+  font-weight: 500;
+}
+.languageSet {
+  display: grid;
+  gap: var(--site-space-2xs);
+  margin: var(--site-space-sm) 0 0;
+  padding: 0;
+  border: 0;
+}
+.languageSet legend {
+  padding: 0;
+  margin-bottom: var(--site-space-3xs);
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+}
+.ownList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--site-ink);
+}
+.ownList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--site-space-sm) var(--site-space-md);
+  align-items: center;
+  padding: var(--site-space-sm) 0;
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.ownName {
+  display: grid;
+  gap: var(--site-space-3xs);
+  min-width: 0;
+}
+.ownName a {
+  color: var(--site-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ownName a:hover {
+  color: var(--site-accent);
+}
+.ownName small {
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+  overflow-wrap: anywhere;
+}
+.pay {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--site-space-xl);
+  align-items: start;
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+}
+/* QR үргэлж цагаан дэвсгэр дээр — харанхуй горимд ч уншигдана (сканнерын шаардлага, токен биш). */
+.qr {
+  width: 220px;
+  height: 220px;
+  padding: var(--site-space-xs);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: white;
+}
+.qr img,
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.payInfo {
+  display: grid;
+  gap: var(--site-space-md);
+  min-width: 0;
+}
+.bankLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bankLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--site-space-sm);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+  text-decoration: none;
+}
+.bankLinks a:hover {
+  border-color: var(--site-ink-2);
+  background: var(--site-paper-2);
+}
+@media (max-width: 767px) {
+  .pay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qr {
+    justify-self: center;
+  }
+  .ownList li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

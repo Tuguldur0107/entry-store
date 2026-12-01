@@ -34,7 +34,7 @@ export default function SiteNav({ userName }: { userName: string | null }) {
   // Нэвтрэлт store-ийн өөрийн урсгалаар (Entry-ийн зөвшөөрлийн хуудас) — буцаж энэ хуудсанд ирнэ.
   const loginHref = `/api/auth/login?next=${encodeURIComponent(`/${locale}${pathname === "/" ? "" : pathname}`)}`;
   const account = userName ? (
-    <Link href="/seller" className={`${s.navLogin} ${st.navUser}`} title={t("seller")}>
+    <Link href="/library" className={`${s.navLogin} ${st.navUser}`} title={t("library")}>
       {userName}
     </Link>
   ) : (
@@ -94,7 +94,8 @@ export default function SiteNav({ userName }: { userName: string | null }) {
         </Link>
         <a href={ENTRY_SITE_URL}>{t("entrySite")}</a>
         <div className={s.sheetRule} aria-hidden="true" />
-        {userName ? <Link href="/seller">{t("seller")}</Link> : <a href={loginHref}>{t("login")}</a>}
+        {userName ? <Link href="/library">{t("library")}</Link> : <a href={loginHref}>{t("login")}</a>}
+        {userName ? <Link href="/seller">{t("seller")}</Link> : null}
         {userName ? (
           <form method="post" action="/api/auth/logout">
             <button type="submit" className={st.linkButton}>{t("logout")}</button>
