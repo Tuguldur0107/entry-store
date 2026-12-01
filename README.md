@@ -16,10 +16,16 @@ npm run dev                  # http://localhost:3000/mn
 DB-тэй:
 
 ```bash
-npm run db:generate -- --name init
-npm run db:migrate
-npm run db:seed
+npm run db:migrate   # lib/db/migrations-ыг хэрэглэнэ
+npm run db:seed      # Entry seller, AI нягтлан, хувь — дахин ажиллуулахад давхардахгүй
 ```
+
+Схем өөрчилбөл: `npm run db:generate -- --name <нэр>` → migration файлыг PR-д хамт.
+
+## Railway
+
+Project «Entry Accounting» → сервис `entry-store` (`main`-аас автоматаар deploy) + тусдаа Postgres `entry-store-db`.
+preDeploy `npm run predeploy` (migrate + seed). Env: `DATABASE_URL`, `ENTRY_APP_URL`.
 
 ## Шалгалт
 
