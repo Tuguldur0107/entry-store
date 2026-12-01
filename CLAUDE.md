@@ -27,6 +27,14 @@ CSS Modules + `--site-*` токен (entry.mn-ийн дизайны систем
   хувь хүний РД-г хүсэлтэд АВАХГҮЙ; төлөв ЗӨВХӨН `SELLER_TRANSITIONS`-ээр, бичилт уншсан төлөвтөө нөхцөлтэй;
   батлах / зогсоох ЗӨВХӨН platform API (`/api/platform/sellers`, Bearer `STORE_PLATFORM_API_KEY`, Entry Console) —
   store дотор админ эрх ҮҮСГЭХГҮЙ; зогсооход шалтгаан ЗААВАЛ
+- **Бүтээгдэхүүн оруулах** (`lib/products/`): ЗӨВХӨН батлагдсан seller (`currentApprovedSeller`), шалгалт `validateProduct`
+  (ЦЭВЭР); файл DB-д (`product_files`, ≤ 10 MB, зөвшөөрөгдсөн өргөтгөл); нуух ↔ нийтлэх нөхцөлтэй бичилт — худалдан
+  авсан эрх ХӨНДӨГДӨХГҮЙ; файлыг ЗӨВХӨН `/api/download/<slug>` (эрх эсвэл seller өөрөө, бусдад 404) өгнө — нийтийн линк ҮГҮЙ
+- **Захиалга + QPay** (`lib/orders/`, `lib/qpay/`): core-ийн billing-тэй ИЖИЛ qpay-dashboard гэрээ, Entry-ийн мерчант
+  (`STORE_QPAY_*`); хуваарилалтыг захиалга үүсэх мөчид `splitSale`-ээр мөрд snapshot; төлбөр ЗӨВХӨН `markOrderPaid`
+  (нэг транзакц, мөр түгжээтэй, идемпотент — webhook ба [Шалгах] хоёул), шийдвэр `decidePayment` (ЦЭВЭР): зөв дүн →
+  `paid` + эрх; дүн зөрвөл `failed` (эрх ОЛГОХГҮЙ, дүн ТААХГҮЙ); хугацаа дууссан захиалгад ирсэн төлбөр ч `paid`;
+  webhook гарын үсэг түүхий body дээр; QR / нууц platform API, логт гарахгүй; бусдын захиалга = 404
 - `hasCode` багцад худалдан авахаас өмнө анхааруулга ЗААВАЛ
 - Үнэ `null` = үнийн санал (0₮ БИШ)
 - **Дизайн = entry.mn-тэй НЭГ систем** (`docs/design.md`): өнгө/фонт/зай ЗӨВХӨН `styles/site-tokens.css`-ийн

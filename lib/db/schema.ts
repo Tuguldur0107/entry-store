@@ -4,6 +4,7 @@
 
 import { sql } from "drizzle-orm";
 import {
+  customType,
   bigint,
   boolean,
   date,
@@ -16,6 +17,9 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+
+/** Файлын агуулга — жижиг (≤ 10 MB) багцыг DB-д хадгална (нөөцлөлттэй хамт; тусдаа storage-гүй). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -132,6 +136,18 @@ export const orders = pgTable(
     /** Давхардлаас сэргийлэх (QPay invoice / webhook). */
     externalRef: text("external_ref").notNull(),
     qpayInvoiceId: text("qpay_invoice_id"),
+    /** Худалдан авагчийн нэр / и-мэйл (нэвтрэх үеийн snapshot) — баримт, дэмжлэгт. */
+    buyerName: text("buyer_name"),
+    buyerEmail: text("buyer_email"),
+    /** QPay-ийн QR, банкны линк — зөвхөн төлбөр хүлээж байхад хэрэглэнэ. */
+    qrText: text("qr_text"),
+    qrImage: text("qr_image"),
+    urls: jsonb("urls"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    lastCheckAt: timestamp("last_check_at", { withTimezone: true }),
+    lastError: text("last_error"),
+    paidAmountMnt: bigint("paid_amount_mnt", { mode: "bigint" }),
+    qpayPaymentId: text("qpay_payment_id"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
@@ -207,3 +223,15 @@ export const entitlements = pgTable(
   },
   (t) => [uniqueIndex("entitlements_order_item_ux").on(t.orderItemId)]
 );
+
+/** Бүтээгдэхүүний татах файл — бүтээгдэхүүн бүрд НЭГ (одоогийн хувилбар). Зөвхөн эрхтэй хүнд (lib/products/access). */
+export const productFiles = pgTable("product_files", {
+  productId: uuid("product_id")
+    .primaryKey()
+    .references(() => products.id, { onDelete: "cascade" }),
+  fileName: text("file_name").notNull(),
+  sizeBytes: integer("size_bytes").notNull(),
+  sha256: text("sha256").notNull(),
+  data: bytea("data").notNull(),
+  uploadedAt: timestamp("uploaded_at", { withTimezone: true }).notNull().defaultNow(),
+});

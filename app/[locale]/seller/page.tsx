@@ -5,6 +5,9 @@ import { currentSession } from "@/lib/auth/current";
 import { findSellerByUser } from "@/lib/seller/store";
 import { ENTRY_SITE_URL } from "@/lib/site";
 import { SellerForm } from "@/components/seller-form";
+import { ProductForm } from "@/components/product-form";
+import { Link } from "@/i18n/navigation";
+import { listSellerProducts } from "@/lib/products/store";
 import s from "@/components/site/site.module.css";
 import st from "@/components/site/store.module.css";
 
@@ -44,6 +47,9 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
   }
 
   const seller = await findSellerByUser(session.sub);
+  const approved = seller?.status === "approved";
+  const own = approved ? await listSellerProducts(seller.id) : [];
+  const p = await getTranslations("sellerProducts");
 
   return (
     <div className={`${s.narrow} ${st.sellerPage}`}>
@@ -85,6 +91,65 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
           }}
         />
       )}
+
+      {approved ? (
+        <>
+          <section className={st.block}>
+            <h2 className={s.h3}>{p("mine")}</h2>
+            {own.length === 0 ? (
+              <p className={s.sub}>{p("empty")}</p>
+            ) : (
+              <ul className={st.ownList}>
+                {own.map((item) => (
+                  <li key={item.id}>
+                    <span className={st.ownName}>
+                      {item.status === "published" ? <Link href={`/products/${item.slug}`}>{item.name}</Link> : <span>{item.name}</span>}
+                      <small>
+                        {item.priceMnt === null ? "" : `${item.priceMnt.toLocaleString("en-US")}₮ · `}
+                        {item.fileName}
+                      </small>
+                    </span>
+                    <span className={`${s.status} ${item.status === "published" ? s.statusLive : s.statusSoon}`}>{p(item.status === "published" ? "published" : "hidden")}</span>
+                    <form method="post" action={`/api/seller/products/${item.id}`}>
+                      <input type="hidden" name="action" value={item.status === "published" ? "hide" : "publish"} />
+                      <input type="hidden" name="next" value={`/${locale}/seller`} />
+                      <button type="submit" className={st.linkButton}>{p(item.status === "published" ? "hide" : "publish")}</button>
+                    </form>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section className={st.block}>
+            <h2 className={s.h3}>{p("new")}</h2>
+            <ProductForm
+              labels={{
+                name: p("form.name"),
+                summary: p("form.summary"),
+                description: p("form.description"),
+                price: p("form.price"),
+                priceHint: p("form.priceHint"),
+                file: p("form.file"),
+                fileHint: p("form.fileHint"),
+                hasCode: p("form.hasCode"),
+                otherLanguages: p("form.otherLanguages"),
+                submit: p("form.submit"),
+                sending: p("form.sending"),
+                done: p("form.done"),
+                errors: {
+                  required: t("errors.required"),
+                  invalid: t("errors.invalid"),
+                  tooLong: t("errors.tooLong"),
+                  tooLarge: p("errors.tooLarge"),
+                  fileType: p("errors.fileType"),
+                  seller: p("errors.seller"),
+                  server: t("errors.server"),
+                },
+              }}
+            />
+          </section>
+        </>
+      ) : null}
 
       <form method="post" action="/api/auth/logout" className={s.fine}>
         {t("signedInAs", { name: session.name, org: session.orgName })} · <button type="submit" className={st.linkButton}>{t("logout")}</button>

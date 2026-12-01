@@ -27,6 +27,10 @@ export interface ProductText {
 }
 
 export interface CatalogProduct {
+  /** DB-ийн id — seed fallback-д байхгүй. */
+  id?: string;
+  /** Seller-ийн Entry хэрэглэгч (өөрийн бүтээгдэхүүнийг таних). */
+  sellerEntryUserId?: string | null;
   slug: string;
   kind: ProductKind;
   sellerName: string;

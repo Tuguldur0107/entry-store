@@ -14,13 +14,13 @@ export async function listPublishedProducts(): Promise<CatalogProduct[]> {
   if (!hasDb()) return SEED_PRODUCTS;
   const db = getDb();
   const rows = await db
-    .select({ product: products, sellerName: sellers.displayName })
+    .select({ product: products, sellerName: sellers.displayName, sellerEntryUserId: sellers.entryUserId })
     .from(products)
     .innerJoin(sellers, eq(products.sellerId, sellers.id))
     .where(and(eq(products.status, "published"), eq(sellers.status, "approved")));
   if (rows.length === 0) return [];
   const translations = await db.select().from(productTranslations);
-  return rows.map(({ product, sellerName }) => {
+  return rows.map(({ product, sellerName, sellerEntryUserId }) => {
     const texts: Partial<Record<Locale, ProductText>> = {};
     for (const t of translations) {
       if (t.productId === product.id && (LOCALES as readonly string[]).includes(t.locale))
@@ -33,6 +33,8 @@ export async function listPublishedProducts(): Promise<CatalogProduct[]> {
     }
     if (!texts.mn) throw new Error(`Бүтээгдэхүүн ${product.slug}: монгол тайлбар алга`);
     return {
+      id: product.id,
+      sellerEntryUserId,
       slug: product.slug,
       kind: product.kind as ProductKind,
       sellerName,

@@ -15,7 +15,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "seller": "My seller account",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "library": "My purchases"
   },
   "home": {
     "title": "The store for accounting AI skills and extensions.",
@@ -55,7 +56,19 @@
     "verified": "Seller verified by Entry",
     "payQpay": "Pay with QPay, no automatic charges",
     "worksWith": "Works with:",
-    "more": "Other products"
+    "more": "Other products",
+    "download": "Download",
+    "ownedNote": "You own this product.",
+    "ownerNote": "This is your product.",
+    "payOnce": "One-time payment with QPay",
+    "checkoutError": {
+      "own_product": "You cannot buy your own product.",
+      "owned": "You already own this product.",
+      "gateway": "The payment invoice could not be created. Please try again.",
+      "unavailable": "Payment is not available right now.",
+      "not_found": "Product not found.",
+      "no_price": "This product is priced by agreement."
+    }
   },
   "kinds": {
     "entry_plan": "Subscription",
@@ -139,7 +152,7 @@
       "approved": {
         "label": "Verified",
         "title": "You are a verified seller",
-        "body": "Product publishing opens soon."
+        "body": "Add and publish your products below."
       },
       "suspended": {
         "label": "Suspended",
@@ -147,6 +160,65 @@
         "body": "Contact the Entry team for details."
       }
     },
+    "logout": "Sign out"
+  },
+  "sellerProducts": {
+    "mine": "My products",
+    "empty": "You have not added any products.",
+    "new": "New product",
+    "published": "Published",
+    "hidden": "Hidden",
+    "hide": "Hide",
+    "publish": "Publish",
+    "form": {
+      "name": "Name",
+      "summary": "Short summary",
+      "description": "Full description",
+      "price": "Price (₮, VAT included)",
+      "priceHint": "One-time payment.",
+      "file": "File",
+      "fileHint": "zip, skill, md, txt, pdf, json · up to 10 MB",
+      "hasCode": "Contains code (scripts, tools)",
+      "otherLanguages": "Other languages (optional)",
+      "submit": "Publish",
+      "sending": "Uploading…",
+      "done": "Published."
+    },
+    "errors": {
+      "tooLarge": "The file is larger than 10 MB",
+      "fileType": "This file type is not allowed",
+      "seller": "Only verified sellers can add products."
+    }
+  },
+  "order": {
+    "title": {
+      "pending": "Waiting for payment",
+      "paid": "Payment successful",
+      "failed": "Payment not confirmed",
+      "expired": "Invoice expired",
+      "cancelled": "Invoice expired",
+      "refunded": "Payment refunded"
+    },
+    "scan": "Scan the QR code with your banking app to pay.",
+    "qrAlt": "QPay QR code",
+    "check": "Check payment",
+    "checking": "Checking…",
+    "auto": "This page updates automatically once the payment arrives.",
+    "download": "Download",
+    "library": "My purchases",
+    "retry": "Try again",
+    "body": {
+      "failed": "The amount paid did not match the invoice. Please contact the Entry team.",
+      "expired": "Create a new invoice and pay again. If you already paid, contact the Entry team.",
+      "refunded": "The payment for this order was refunded."
+    },
+    "ref": "Order reference: {ref}"
+  },
+  "library": {
+    "title": "My purchases",
+    "empty": "You have not purchased anything yet.",
+    "browse": "Browse products",
+    "download": "Download",
     "logout": "Sign out"
   }
 }
