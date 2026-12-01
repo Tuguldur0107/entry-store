@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { products, productTranslations, sellers, storeRates } from "@/lib/db/schema";
 import { SEED_PRODUCTS, SEED_RATES } from "./seed-data";
-import { LOCALES, type CatalogProduct, type Locale, type ProductKind, type ProductText } from "./types";
+import { LOCALES, type CatalogProduct, type Locale, type ProductContent, type ProductKind, type ProductText } from "./types";
 import { rateAt, type RatePeriod } from "@/lib/money/rates";
 
 const hasDb = () => Boolean(process.env.DATABASE_URL);
@@ -24,7 +24,12 @@ export async function listPublishedProducts(): Promise<CatalogProduct[]> {
     const texts: Partial<Record<Locale, ProductText>> = {};
     for (const t of translations) {
       if (t.productId === product.id && (LOCALES as readonly string[]).includes(t.locale))
-        texts[t.locale as Locale] = { name: t.name, summary: t.summary, description: t.description };
+        texts[t.locale as Locale] = {
+          name: t.name,
+          summary: t.summary,
+          description: t.description,
+          content: (t.content as ProductContent | null) ?? undefined,
+        };
     }
     if (!texts.mn) throw new Error(`Бүтээгдэхүүн ${product.slug}: монгол тайлбар алга`);
     return {
@@ -44,8 +49,8 @@ export async function findPublishedProduct(slug: string): Promise<CatalogProduct
   return (await listPublishedProducts()).find((p) => p.slug === slug) ?? null;
 }
 
-/** Тухайн өдрийн шимтгэлийн хувь (bp) — хувь ЗОХИОХГҮЙ, байхгүй бол шиднэ. */
-export async function commissionRateBpAt(date: string): Promise<number> {
+/** Тухайн өдрийн шимтгэл ба НӨАТ-ын хувь (bp) — хувь ЗОХИОХГҮЙ, үе байхгүй бол шиднэ. */
+export async function storeRatesAt(date: string): Promise<{ commissionBp: number; vatBp: number }> {
   let periods: RatePeriod[] = SEED_RATES;
   if (hasDb()) {
     const rows = await getDb().select().from(storeRates);
@@ -56,5 +61,5 @@ export async function commissionRateBpAt(date: string): Promise<number> {
       effectiveTo: r.effectiveTo,
     }));
   }
-  return rateAt(periods, "commission", date);
+  return { commissionBp: rateAt(periods, "commission", date), vatBp: rateAt(periods, "vat", date) };
 }

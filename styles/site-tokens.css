@@ -1,0 +1,110 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Split Studio (home) · design-system: design.md · designed-as-app
+ * theme: custom · vibe: "албан, нам гүм, нарийвчилсан, дэвтэр шиг найдвартай" · paper: oklch(98.2% 0.005 250) · accent: oklch(36% 0.11 255)
+ * display: Geist 600 · body: Geist 400 · outlier: Geist Mono · axes: light / tight-sans / cool-navy
+ * nav: full-width bar · footer: single line · motion: scroll reveal · mockup: DeviceFrame · dark: html[data-theme="dark"] (violet accent)
+ * pre-emit critique: P5 H4 E4 S4 R5 V4
+ *
+ * entry.mn маркетингийн сайтын ЦОРЫН ГАНЦ өнгө/фонт/зайн эх сурвалж. Компонент дотор
+ * hex / oklch / font-family шууд бичихгүй — энд нэрлэсэн токеноор л. Дүрэм: /design.md.
+ * `--site-` угтвар: Tailwind v4 + shadcn `--color-*` (dashboard прототип) нэртэй мөргөлдөхгүй.
+ */
+:root {
+  /* Гадаргуу — брэндийн хөх (#243f64 ≈ oklch 34% 0.09 255) руу бага зэрэг налсан цайвар цаас */
+  --site-paper: oklch(98.2% 0.005 250);
+  --site-paper-2: oklch(96% 0.008 250);
+  --site-paper-3: oklch(93% 0.01 250);
+
+  /* Бэх */
+  --site-ink: oklch(21% 0.022 258);
+  --site-ink-2: oklch(36% 0.022 256);
+  --site-muted: oklch(46% 0.02 254);
+
+  /* Зураас */
+  --site-rule: oklch(85% 0.014 252);
+  --site-rule-2: oklch(91% 0.01 250);
+
+  /* Онцлох өнгө — брэндийн хөх; нэг viewport-ын ≤ 5 % (холбоос, жижиг тэмдэг, focus) */
+  --site-accent: oklch(36% 0.11 255);
+  --site-accent-ink: oklch(98.2% 0.005 250);
+  --site-accent-soft: oklch(94% 0.02 252);
+  --site-focus: oklch(52% 0.19 255);
+
+  /* Төлөв — «ажиллаж байна» */
+  --site-good: oklch(44% 0.11 155);
+
+  /* Фонт — layout.tsx-ийн next/font хувьсагчаар */
+  --site-font-display: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-body: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Зай — 4 пикселийн шат */
+  --site-space-3xs: 0.25rem;
+  --site-space-2xs: 0.5rem;
+  --site-space-xs: 0.75rem;
+  --site-space-sm: 1rem;
+  --site-space-md: 1.5rem;
+  --site-space-lg: 2rem;
+  --site-space-xl: 3rem;
+  --site-space-2xl: 4.5rem;
+  --site-space-3xl: 7rem;
+  --site-space-4xl: 9rem;
+
+  /* Бичвэрийн хэмжээ */
+  --site-text-xs: 0.75rem;
+  --site-text-sm: 0.875rem;
+  --site-text-base: 1rem;
+  --site-text-md: 1.125rem;
+  --site-text-lg: 1.375rem;
+  --site-text-xl: 1.75rem;
+  --site-text-2xl: 2.25rem;
+  --site-text-3xl: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --site-text-display: clamp(2.5rem, 1.5rem + 3.8vw, 4.75rem);
+
+  /* Хэлбэр, хөдөлгөөн */
+  --site-radius-card: 8px;
+  --site-radius-input: 6px;
+  --site-radius-pill: 999px;
+  --site-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --site-dur: 160ms;
+  --site-shadow-pill: 0 8px 24px -12px oklch(20% 0.02 258 / 0.25);
+  --site-shadow-figure: 0 24px 48px -32px oklch(20% 0.02 258 / 0.35);
+  --site-shadow-device: 0 40px 80px -40px oklch(20% 0.02 258 / 0.45), 0 2px 6px oklch(20% 0.02 258 / 0.08);
+
+  /* Хуудасны хэмжээс */
+  --site-page-max: 72rem;
+  --site-gutter: clamp(1rem, 4vw, 2.5rem);
+  --site-nav-height: 56px;
+
+  /* Чат widget (ChatWidget.module.css) хуучин нэрээр уншдаг — сайтын токенд холбов */
+  --ink: var(--site-ink);
+  --ink-soft: var(--site-ink-2);
+  --lp-surface: var(--site-paper);
+  --lp-tint: var(--site-paper-2);
+  --purple: var(--site-accent);
+  --purple-dark: var(--site-accent);
+  --purple-soft: var(--site-accent-soft);
+  --line: var(--site-rule);
+}
+
+/* Dark — html[data-theme="dark"] (layout.tsx-ийн inline script: localStorage → системийн
+ * тохиргоо; ThemeToggle солино). Апп-ын dark («Cosmic Glass», ui-kit/tokens.css)-тай ижил:
+ * navy-black цаас, НИЛ ЯГААН accent (#A78BFA / #8B5CF6). ҮНДСЭН товч цайвар болно. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-paper: oklch(17% 0.02 258);
+  --site-paper-2: oklch(21% 0.02 258);
+  --site-paper-3: oklch(26% 0.022 258);
+  --site-ink: oklch(95% 0.008 250);
+  --site-ink-2: oklch(80% 0.012 252);
+  --site-muted: oklch(68% 0.014 252);
+  --site-rule: oklch(34% 0.02 256);
+  --site-rule-2: oklch(27% 0.018 256);
+  --site-accent: oklch(72% 0.14 295);
+  --site-accent-ink: oklch(17% 0.02 258);
+  --site-accent-soft: oklch(30% 0.07 293);
+  --site-focus: oklch(70% 0.18 293);
+  --site-good: oklch(74% 0.12 155);
+  --site-shadow-pill: 0 8px 24px -12px oklch(0% 0 0 / 0.6);
+  --site-shadow-figure: 0 24px 48px -32px oklch(0% 0 0 / 0.7);
+  --site-shadow-device: 0 40px 80px -40px oklch(0% 0 0 / 0.8), 0 0 0 1px oklch(100% 0 0 / 0.04);
+}

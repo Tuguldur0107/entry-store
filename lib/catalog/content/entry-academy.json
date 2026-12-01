@@ -1,0 +1,174 @@
+{
+  "mn": {
+    "name": "Entry Academy",
+    "summary": "Өөрийн ChatGPT эсвэл Claude-оо AI багш болгож нягтлан бодох бүртгэл сур.",
+    "description": "Хичээл, дасгал, шалгалтыг өөрийн AI-тай хамт давна. Дасгалын хариуг сервер шалгадаг тул дүн бодитой. Төгсөөд баталгаажуулах боломжтой гэрчилгээ авна.",
+    "content": {
+      "includes": [
+        "AI багштай хичээл, тайлбар",
+        "Хүн бүрд өөр тоотой дасгал",
+        "Дүнг сервер тавина — AI биш",
+        "Дадлагын компани дээр бодит бичилт",
+        "Вэб шалгалт, гэрчилгээ",
+        "24 цаг үнэгүй туршилт"
+      ],
+      "steps": [
+        {
+          "title": "Бүртгүүлнэ",
+          "body": "Entry дээр бүртгэл үүсгэнэ. Дадлагын компани автоматаар нээгдэнэ."
+        },
+        {
+          "title": "AI багшаа холбоно",
+          "body": "Холбоосыг ChatGPT эсвэл Claude-ийн connector-т нэмж, хичээлээ эхлүүлнэ."
+        },
+        {
+          "title": "Шалгалт өгнө",
+          "body": "Вэб дээр шалгалт өгч, тэнцвэл гэрчилгээ авна."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Шалгалт ямар вэ?",
+          "a": "20 асуулт, 45 минут, 80%-иас дээш бол тэнцэнэ. Тэнцээгүй бол 24 цагийн дараа дахин өгнө."
+        },
+        {
+          "q": "Гэрчилгээг яаж баталгаажуулах вэ?",
+          "a": "Гэрчилгээ бүр кодтой. Кодоор нь нийтийн хуудаснаас шалгаж болно."
+        },
+        {
+          "q": "AI өөрөө дүн тавих уу?",
+          "a": "Үгүй. Хариуг Entry-ийн сервер шалгаж дүгнэнэ."
+        }
+      ]
+    }
+  },
+  "en": {
+    "name": "Entry Academy",
+    "summary": "Turn your own ChatGPT or Claude into an AI tutor and learn accounting.",
+    "description": "Work through lessons, exercises and an exam with your own AI. Answers are graded by the server, so scores are real. Finish with a verifiable certificate.",
+    "content": {
+      "includes": [
+        "Lessons explained by an AI tutor",
+        "Exercises with different numbers for each learner",
+        "Graded by the server, not the AI",
+        "Real entries in a practice company",
+        "Web exam and certificate",
+        "24-hour free trial"
+      ],
+      "steps": [
+        {
+          "title": "Sign up",
+          "body": "Create an Entry account. A practice company opens automatically."
+        },
+        {
+          "title": "Connect your AI tutor",
+          "body": "Add the link as a connector in ChatGPT or Claude and start your first lesson."
+        },
+        {
+          "title": "Take the exam",
+          "body": "Sit the exam on the web and receive a certificate when you pass."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the exam like?",
+          "a": "20 questions in 45 minutes; 80% or higher passes. If you do not pass, you can retake it after 24 hours."
+        },
+        {
+          "q": "How is a certificate verified?",
+          "a": "Each certificate has a code that anyone can check on a public page."
+        },
+        {
+          "q": "Does the AI grade me?",
+          "a": "No. Entry's server checks and grades every answer."
+        }
+      ]
+    }
+  },
+  "ru": {
+    "name": "Entry Academy",
+    "summary": "Превратите свой ChatGPT или Claude в AI-преподавателя и изучайте бухучёт.",
+    "description": "Проходите уроки, упражнения и экзамен вместе со своим AI. Ответы проверяет сервер, поэтому оценки настоящие. В конце — сертификат, который можно проверить.",
+    "content": {
+      "includes": [
+        "Уроки с объяснениями AI-преподавателя",
+        "Упражнения с разными числами для каждого",
+        "Оценку ставит сервер, а не AI",
+        "Реальные проводки в учебной компании",
+        "Веб-экзамен и сертификат",
+        "24 часа бесплатно"
+      ],
+      "steps": [
+        {
+          "title": "Зарегистрируйтесь",
+          "body": "Создайте аккаунт Entry. Учебная компания откроется автоматически."
+        },
+        {
+          "title": "Подключите AI-преподавателя",
+          "body": "Добавьте ссылку как коннектор в ChatGPT или Claude и начните первый урок."
+        },
+        {
+          "title": "Сдайте экзамен",
+          "body": "Сдайте экзамен на сайте и получите сертификат."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Как проходит экзамен?",
+          "a": "20 вопросов за 45 минут; проходной балл — 80%. Пересдача возможна через 24 часа."
+        },
+        {
+          "q": "Как проверить сертификат?",
+          "a": "У каждого сертификата есть код, который можно проверить на публичной странице."
+        },
+        {
+          "q": "Оценивает ли меня AI?",
+          "a": "Нет. Каждый ответ проверяет и оценивает сервер Entry."
+        }
+      ]
+    }
+  },
+  "zh": {
+    "name": "Entry Academy",
+    "summary": "把您自己的 ChatGPT 或 Claude 变成 AI 导师，学习会计。",
+    "description": "与您自己的 AI 一起完成课程、练习和考试。答案由服务器评分，成绩真实可信。结业后获得可验证的证书。",
+    "content": {
+      "includes": [
+        "AI 导师讲解课程",
+        "每位学员的练习数字各不相同",
+        "由服务器评分，而非 AI",
+        "在练习公司中进行真实记账",
+        "网页考试与证书",
+        "免费试用 24 小时"
+      ],
+      "steps": [
+        {
+          "title": "注册",
+          "body": "创建 Entry 账户，系统会自动开设练习公司。"
+        },
+        {
+          "title": "连接 AI 导师",
+          "body": "在 ChatGPT 或 Claude 中将链接添加为连接器，开始第一课。"
+        },
+        {
+          "title": "参加考试",
+          "body": "在网页上参加考试，通过后获得证书。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "考试形式是什么？",
+          "a": "45 分钟 20 道题，80% 及以上为通过。未通过可在 24 小时后重考。"
+        },
+        {
+          "q": "如何验证证书？",
+          "a": "每张证书都有编码，任何人都可以在公开页面上查验。"
+        },
+        {
+          "q": "是 AI 给我评分吗？",
+          "a": "不是。每个答案都由 Entry 的服务器检查并评分。"
+        }
+      ]
+    }
+  }
+}

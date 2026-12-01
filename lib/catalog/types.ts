@@ -10,10 +10,20 @@ export type ProductKind = (typeof PRODUCT_KINDS)[number];
 export const SELLER_STATUSES = ["pending", "approved", "suspended"] as const;
 export type SellerStatus = (typeof SELLER_STATUSES)[number];
 
+/** Бүтээгдэхүүний хуудасны бүтэцтэй агуулга — бүгд сонголтоор, зохиомол тоо/гэрчлэл ХОРИОТОЙ. */
+export interface ProductContent {
+  /** «Юу багтсан» */
+  includes?: string[];
+  /** «Хэрхэн ажилладаг» — дарааллаар */
+  steps?: { title: string; body: string }[];
+  faq?: { q: string; a: string }[];
+}
+
 export interface ProductText {
   name: string;
   summary: string;
   description: string;
+  content?: ProductContent;
 }
 
 export interface CatalogProduct {

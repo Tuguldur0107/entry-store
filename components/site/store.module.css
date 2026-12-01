@@ -1,0 +1,380 @@
+/* Entry Store-ийн НЭМЭЛТ хэв маяг. Суурь нь site.module.css (entry.mn-ээс) — өнгө, фонт, зай
+ * ЗӨВХӨН var(--site-*). Дүрэм: docs/design.md. */
+
+a.languageOption,
+.navTextLink {
+  text-decoration: none;
+}
+
+/* ───────────── Каталог — дэвтрийн мөр (3 тэнцүү карт БИШ) ───────────── */
+.catalogHead {
+  display: grid;
+  gap: var(--site-space-xs);
+  margin-bottom: var(--site-space-xl);
+}
+.catalog {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--site-ink);
+}
+.catalogCols,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) 24px;
+  gap: var(--site-space-md);
+  align-items: center;
+}
+.catalogCols {
+  padding: var(--site-space-xs) var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.row {
+  padding: var(--site-space-md) var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: background-color var(--site-dur) var(--site-ease-out);
+}
+.row:hover {
+  background: var(--site-paper-2);
+}
+.rowMain {
+  display: grid;
+  gap: var(--site-space-3xs);
+  min-width: 0;
+}
+.rowName {
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.rowSummary {
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+  max-width: 56ch;
+}
+.rowMeta {
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.rowPrice {
+  font-family: var(--site-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--site-text-sm);
+  white-space: nowrap;
+}
+.rowArrow {
+  color: var(--site-muted);
+  transition: color var(--site-dur) var(--site-ease-out), transform var(--site-dur) var(--site-ease-out);
+}
+.row:hover .rowArrow {
+  color: var(--site-accent);
+  transform: translateX(1px);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--site-space-2xs);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink-2);
+  font-size: var(--site-text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ───────────── Бүтээгдэхүүний хуудас ───────────── */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+  text-decoration: none;
+  transition: color var(--site-dur) var(--site-ease-out);
+}
+.backLink:hover {
+  color: var(--site-ink);
+}
+.productHead {
+  display: grid;
+  gap: var(--site-space-md);
+  padding-block: var(--site-space-lg) var(--site-space-2xl);
+}
+.productTitle {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-size: var(--site-text-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.productMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-space-2xs) var(--site-space-sm);
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.productLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--site-space-xl) var(--site-space-2xl);
+  align-items: start;
+  padding-bottom: var(--site-space-3xl);
+}
+.productBody {
+  display: grid;
+  gap: var(--site-space-2xl);
+  min-width: 0;
+}
+.block {
+  display: grid;
+  gap: var(--site-space-md);
+  padding-top: var(--site-space-lg);
+  border-top: 1px solid var(--site-rule);
+}
+.blockFirst {
+  padding-top: 0;
+  border-top: 0;
+}
+.prose {
+  margin: 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-md);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+.howList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.howList li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--site-space-sm);
+  padding-block: var(--site-space-sm);
+  border-bottom: 1px solid var(--site-rule-2);
+}
+.howList li:last-child {
+  border-bottom: 0;
+}
+.howNumber {
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-sm);
+  color: var(--site-muted);
+  padding-top: 2px;
+}
+.howList strong {
+  display: block;
+  font-weight: 600;
+}
+.howList p {
+  margin: var(--site-space-3xs) 0 0;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.buyCard {
+  position: sticky;
+  top: calc(var(--site-nav-height) + var(--site-space-lg));
+  display: grid;
+  gap: var(--site-space-md);
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-ink);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+  box-shadow: var(--site-shadow-figure);
+}
+.buyPrice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--site-space-2xs);
+}
+.buyPrice strong {
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-2xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.buyPrice span {
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+.buyCard .cta {
+  width: 100%;
+}
+.trust {
+  display: grid;
+  gap: var(--site-space-2xs);
+  margin: 0;
+  padding: var(--site-space-sm) 0 0;
+  border-top: 1px solid var(--site-rule-2);
+  list-style: none;
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.trust li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--site-space-2xs);
+  align-items: start;
+}
+.trust svg {
+  margin-top: 3px;
+  color: var(--site-good);
+}
+.warn {
+  margin: 0;
+  padding: var(--site-space-sm) var(--site-space-md);
+  border-left: 2px solid var(--site-ink);
+  background: var(--site-paper-2);
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+}
+
+/* ───────────── Борлуулах — тооцоолуур ───────────── */
+.calc {
+  display: grid;
+  gap: var(--site-space-md);
+  padding: var(--site-space-md);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-card);
+  background: var(--site-paper);
+  box-shadow: var(--site-shadow-figure);
+}
+.calcField {
+  display: grid;
+  gap: var(--site-space-2xs);
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.calcInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--site-space-sm);
+  border: 1px solid var(--site-rule);
+  border-radius: var(--site-radius-input);
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-md);
+  font-variant-numeric: tabular-nums;
+}
+.calcInput:focus-visible {
+  border-color: var(--site-focus);
+}
+.calcCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2xs);
+  color: var(--site-ink);
+  font-size: var(--site-text-sm);
+  cursor: pointer;
+}
+.calcCheck input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--site-accent);
+}
+.calcRows {
+  display: grid;
+  margin: 0;
+}
+.calcRows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--site-space-sm);
+  padding-block: var(--site-space-xs);
+  border-top: 1px solid var(--site-rule-2);
+}
+.calcRows dt {
+  color: var(--site-ink-2);
+  font-size: var(--site-text-sm);
+}
+.calcRows dd {
+  margin: 0;
+  font-family: var(--site-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.calcRows .calcTotal {
+  border-top: 2px solid var(--site-ink);
+}
+.calcTotal dt {
+  color: var(--site-ink);
+  font-weight: 600;
+}
+.calcTotal dd {
+  font-size: var(--site-text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.commission {
+  display: flex;
+  align-items: baseline;
+  gap: var(--site-space-xs);
+}
+.commission strong {
+  font-family: var(--site-font-mono);
+  font-size: var(--site-text-2xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.commission span {
+  color: var(--site-muted);
+  font-size: var(--site-text-sm);
+}
+
+@media (max-width: 1023px) {
+  .productLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .buyCard {
+    position: static;
+    order: -1;
+  }
+}
+@media (max-width: 767px) {
+  .catalogCols {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--site-space-xs) var(--site-space-sm);
+    padding-inline: 0;
+  }
+  .rowMain {
+    grid-column: 1 / -1;
+  }
+  .rowSeller,
+  .rowArrow {
+    display: none;
+  }
+  .rowPrice {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .rowArrow,
+  .backLink {
+    transition: none;
+  }
+}

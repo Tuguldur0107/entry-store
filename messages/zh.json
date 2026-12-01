@@ -1,20 +1,44 @@
 {
   "meta": {
-    "title": "Entry Store",
-    "description": "会计领域的 AI 技能、扩展与定制开发"
+    "title": "Entry Store — AI 技能、扩展与开发",
+    "description": "会计 AI 技能、Entry 扩展与定制开发，一站获取。"
   },
   "nav": {
+    "aria": "主菜单",
+    "home": "Entry Store 首页",
     "catalog": "产品",
     "sell": "出售",
-    "language": "语言"
+    "entrySite": "Entry Accounting",
+    "login": "登录",
+    "language": "选择语言",
+    "theme": "深色 / 浅色模式",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
   },
   "home": {
-    "title": "Entry Store",
-    "lead": "由 Entry 社区打造的 AI 技能、扩展与定制开发。",
-    "empty": "暂无产品。"
+    "title": "会计 AI 技能与扩展商店。",
+    "lead": "由 Entry 及其用户打造的 AI 技能、扩展与定制开发。选择后连接到您自己的 ChatGPT、Claude 或 Entry 系统。",
+    "browse": "浏览产品",
+    "startSelling": "开始出售",
+    "worksWith": "支持的 AI：",
+    "catalogTitle": "产品",
+    "catalogSub": "每位卖家均经 Entry 审核。",
+    "colProduct": "产品",
+    "colType": "类型",
+    "colSeller": "卖家",
+    "colPrice": "价格",
+    "view": "查看",
+    "empty": "暂无产品。",
+    "sellTitle": "把您的作品卖给其他会计。",
+    "sellBody": "您在 Entry 工作中打造的技能和扩展，对他人同样有用。收款和开票由 Entry 负责。",
+    "sell1": "AI 技能、提示词、项目指令",
+    "sell2": "Entry 扩展：报表、会计科目表、集成",
+    "sell3": "定制开发",
+    "sellCta": "查看条款",
+    "closing": "与 AI 一起完成会计工作。"
   },
   "product": {
-    "by": "{seller}",
+    "back": "全部产品",
     "perMonth": "₮ / 月",
     "oneTime": "₮",
     "quote": "询价",
@@ -22,7 +46,14 @@
     "trial": "免费试用",
     "soon": "即将推出",
     "hasCode": "此软件包包含代码——安装前请审查源代码。",
-    "back": "全部产品"
+    "includes": "包含内容",
+    "how": "使用方式",
+    "faq": "常见问题",
+    "official": "Entry 官方产品",
+    "verified": "卖家已通过 Entry 审核",
+    "payQpay": "通过 QPay 支付，不自动扣款",
+    "worksWith": "支持的 AI：",
+    "more": "其他产品"
   },
   "kinds": {
     "entry_plan": "订阅",
@@ -31,13 +62,37 @@
     "service": "开发服务"
   },
   "sell": {
-    "title": "在 Entry Store 出售",
-    "lead": "向 Entry 用户出售您的 AI 技能、扩展和开发服务。",
-    "commission": "佣金：{rate}%",
-    "step1": "使用 Entry 账户申请成为卖家",
-    "step2": "Entry 团队一次性审核",
-    "step3": "发布产品，每月结算收入",
-    "cta": "成为卖家",
-    "soon": "即将开放"
+    "title": "在 Entry Store 出售。",
+    "lead": "向 Entry 用户提供您的 AI 技能、扩展和开发服务。收款和开票由 Entry 负责。",
+    "commissionLabel": "佣金",
+    "calcTitle": "收入估算",
+    "calcPrice": "售价（含增值税）",
+    "calcVatPayer": "我是增值税纳税人",
+    "calcVat": "增值税",
+    "calcCommission": "Entry 佣金",
+    "calcPayout": "您的到账金额",
+    "calcNote": "仅为估算。佣金按不含增值税的金额计算。",
+    "stepsTitle": "如何开始",
+    "step1Title": "提交申请",
+    "step1": "使用 Entry 账户提交卖家申请。",
+    "step2Title": "一次性审核",
+    "step2": "Entry 团队审核并批准您的资料，之后您可自行发布产品。",
+    "step3Title": "获得收入",
+    "step3": "买家向 Entry 付款，扣除佣金后的金额转给您。",
+    "whatTitle": "可以出售什么",
+    "what1Title": "AI 技能",
+    "what1": "适用于 Claude 和 ChatGPT 的技能、提示词和项目指令。",
+    "what2Title": "扩展",
+    "what2": "Entry 报表、会计科目表、过账规则和集成。",
+    "what3Title": "开发服务",
+    "what3": "定制开发——价格面议。",
+    "cta": "联系我们",
+    "closing": "卖家注册即将开放。想提前开始，请联系我们。"
+  },
+  "footer": {
+    "entry": "Entry Accounting",
+    "privacy": "隐私",
+    "terms": "条款",
+    "contact": "联系"
   }
 }
