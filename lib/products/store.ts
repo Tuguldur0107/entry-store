@@ -1,9 +1,10 @@
 // Seller-ийн бүтээгдэхүүний DB үйлдлүүд (server-only). Төлөв уншсан төлөвтөө НӨХЦӨЛТЭЙ бичигдэнэ.
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, notInArray } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { entitlements, productFiles, products, productTranslations } from "@/lib/db/schema";
+import type { Locale, ProductText } from "@/lib/catalog/types";
 import { safeFileName, type ProductDraft } from "./validate";
 
 export type ProductRow = typeof products.$inferSelect;
@@ -101,4 +102,76 @@ export async function hasEntitlement(entryUserId: string, productId: string): Pr
 export async function loadProductFile(productId: string): Promise<{ fileName: string; data: Buffer } | null> {
   const [row] = await getDb().select({ fileName: productFiles.fileName, data: productFiles.data }).from(productFiles).where(eq(productFiles.productId, productId)).limit(1);
   return row ?? null;
+}
+
+export interface SellerProductEdit {
+  id: string;
+  slug: string;
+  status: string;
+  priceMnt: number | null;
+  hasCode: boolean;
+  fileName: string | null;
+  texts: Partial<Record<Locale, ProductText>>;
+}
+
+/** Засах форм — ЗӨВХӨН өөрийн бүтээгдэхүүн (бусдынх = null). */
+export async function loadSellerProductForEdit(sellerId: string, productId: string): Promise<SellerProductEdit | null> {
+  const db = getDb();
+  const [product] = await db.select().from(products).where(and(eq(products.id, productId), eq(products.sellerId, sellerId))).limit(1);
+  if (!product) return null;
+  const [texts, [file]] = await Promise.all([
+    db.select().from(productTranslations).where(eq(productTranslations.productId, productId)),
+    db.select({ fileName: productFiles.fileName }).from(productFiles).where(eq(productFiles.productId, productId)).limit(1),
+  ]);
+  return {
+    id: product.id,
+    slug: product.slug,
+    status: product.status,
+    priceMnt: product.priceMnt === null ? null : Number(product.priceMnt),
+    hasCode: product.hasCode,
+    fileName: file?.fileName ?? null,
+    texts: Object.fromEntries(texts.map((t) => [t.locale, { name: t.name, summary: t.summary, description: t.description }])),
+  };
+}
+
+/**
+ * Засвар НЭГ транзакцаар — үнэ, тайлбар (хоосон болсон хэлний орчуулга устана, mn үргэлж), файл (сонгосон бол солино).
+ * Хуучин захиалга хөндөгдөхгүй (үнэ, хуваарилалт захиалгын мөрд snapshot); худалдан авсан эрхтэй хүн ШИНЭ файлыг татна.
+ */
+export async function updateSellerProduct(
+  sellerId: string,
+  productId: string,
+  draft: ProductDraft,
+  file: { name: string; data: Buffer } | null
+): Promise<boolean> {
+  return getDb().transaction(async (tx) => {
+    const [updated] = await tx
+      .update(products)
+      .set({ priceMnt: draft.priceMnt, hasCode: draft.hasCode, updatedAt: new Date() })
+      .where(and(eq(products.id, productId), eq(products.sellerId, sellerId)))
+      .returning({ id: products.id });
+    if (!updated) return false;
+    const locales = Object.keys(draft.texts);
+    await tx.delete(productTranslations).where(and(eq(productTranslations.productId, productId), notInArray(productTranslations.locale, locales)));
+    for (const [locale, text] of Object.entries(draft.texts)) {
+      await tx
+        .insert(productTranslations)
+        .values({ productId, locale, name: text.name, summary: text.summary, description: text.description })
+        .onConflictDoUpdate({
+          target: [productTranslations.productId, productTranslations.locale],
+          set: { name: text.name, summary: text.summary, description: text.description, updatedAt: new Date() },
+        });
+    }
+    if (file) {
+      const values = {
+        fileName: safeFileName(file.name),
+        sizeBytes: file.data.length,
+        sha256: createHash("sha256").update(file.data).digest("hex"),
+        data: file.data,
+        uploadedAt: new Date(),
+      };
+      await tx.insert(productFiles).values({ productId, ...values }).onConflictDoUpdate({ target: productFiles.productId, set: values });
+    }
+    return true;
+  });
 }

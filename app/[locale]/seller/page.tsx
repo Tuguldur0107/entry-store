@@ -8,6 +8,7 @@ import { SellerForm } from "@/components/seller-form";
 import { ProductForm } from "@/components/product-form";
 import { Link } from "@/i18n/navigation";
 import { listSellerProducts } from "@/lib/products/store";
+import { productFormLabels } from "@/lib/products/form-labels";
 import s from "@/components/site/site.module.css";
 import st from "@/components/site/store.module.css";
 
@@ -110,6 +111,7 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
                       </small>
                     </span>
                     <span className={`${s.status} ${item.status === "published" ? s.statusLive : s.statusSoon}`}>{p(item.status === "published" ? "published" : "hidden")}</span>
+                    <Link href={`/seller/products/${item.id}`} className={st.linkButton}>{p("edit")}</Link>
                     <form method="post" action={`/api/seller/products/${item.id}`}>
                       <input type="hidden" name="action" value={item.status === "published" ? "hide" : "publish"} />
                       <input type="hidden" name="next" value={`/${locale}/seller`} />
@@ -122,31 +124,7 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
           </section>
           <section className={st.block}>
             <h2 className={s.h3}>{p("new")}</h2>
-            <ProductForm
-              labels={{
-                name: p("form.name"),
-                summary: p("form.summary"),
-                description: p("form.description"),
-                price: p("form.price"),
-                priceHint: p("form.priceHint"),
-                file: p("form.file"),
-                fileHint: p("form.fileHint"),
-                hasCode: p("form.hasCode"),
-                otherLanguages: p("form.otherLanguages"),
-                submit: p("form.submit"),
-                sending: p("form.sending"),
-                done: p("form.done"),
-                errors: {
-                  required: t("errors.required"),
-                  invalid: t("errors.invalid"),
-                  tooLong: t("errors.tooLong"),
-                  tooLarge: p("errors.tooLarge"),
-                  fileType: p("errors.fileType"),
-                  seller: p("errors.seller"),
-                  server: t("errors.server"),
-                },
-              }}
-            />
+            <ProductForm labels={await productFormLabels()} />
           </section>
         </>
       ) : null}
