@@ -2,6 +2,7 @@
 import "server-only";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db";
+import { notifyTeam } from "@/lib/notify";
 import { sellers } from "@/lib/db/schema";
 import type { StoreSession } from "@/lib/auth/session";
 import { SELLER_TRANSITIONS, type SellerAction, type SellerApplication } from "./validate";
@@ -33,7 +34,10 @@ export async function createSellerApplication(session: StoreSession, app: Seller
     })
     .onConflictDoNothing()
     .returning();
-  if (created) return created;
+  if (created) {
+    await notifyTeam(`🆕 Seller-ийн хүсэлт: ${created.displayName} (${created.kind}) — Console → Store-оос батална`);
+    return created;
+  }
   const existing = await findSellerByUser(session.sub);
   if (!existing) throw new Error("Seller-ийн хүсэлт хадгалагдсангүй");
   return existing;

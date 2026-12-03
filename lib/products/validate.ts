@@ -36,7 +36,12 @@ export function validateFile(file: { name: string; size: number } | null): Produ
   return null;
 }
 
-export function validateProduct(input: Record<string, unknown>, file: { name: string; size: number } | null): { ok: true; value: ProductDraft } | { ok: false; errors: ProductErrors } {
+/** `fileRequired: false` — засварт: файл сонгоогүй бол одоогийнх хэвээр, сонгосон бол ижил шалгалт. */
+export function validateProduct(
+  input: Record<string, unknown>,
+  file: { name: string; size: number } | null,
+  options: { fileRequired?: boolean } = {}
+): { ok: true; value: ProductDraft } | { ok: false; errors: ProductErrors } {
   const errors: ProductErrors = {};
   const name = oneLine(input.name_mn);
   const summary = oneLine(input.summary_mn);
@@ -57,7 +62,7 @@ export function validateProduct(input: Record<string, unknown>, file: { name: st
     if (priceMnt < BigInt(MIN_PRICE_MNT) || priceMnt > BigInt(MAX_PRICE_MNT)) errors.priceMnt = "invalid";
   }
 
-  const fileError = validateFile(file);
+  const fileError = options.fileRequired === false && (!file || file.size === 0) ? null : validateFile(file);
   if (fileError) errors.file = fileError;
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };

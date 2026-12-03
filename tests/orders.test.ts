@@ -84,3 +84,12 @@ test("файл: төрөл, хэмжээ, нэр", () => {
   assert.equal(safeFileName('a"b<c>.zip'), "a_b_c_.zip");
   assert.equal(safeFileName("C:\\x\\тайлан.zip"), "тайлан.zip");
 });
+
+test("засвар — файл сонгоогүй бол хэвээр, сонгосон бол ижил шалгалт", () => {
+  const fields = { name_mn: "НӨАТ skill", summary_mn: "Сарын НӨАТ-ын тайлан шалгах", description_mn: "НӨАТ-ын тайланг алхам алхмаар бэлтгэж шалгах заавар.", priceMnt: "15000" };
+  assert.equal(validateProduct(fields, null, { fileRequired: false }).ok, true);
+  assert.equal(validateProduct(fields, { name: "", size: 0 }, { fileRequired: false }).ok, true);
+  const bad = validateProduct(fields, { name: "x.exe", size: 10 }, { fileRequired: false });
+  assert.deepEqual(bad, { ok: false, errors: { file: "fileType" } });
+  assert.deepEqual(validateProduct(fields, null), { ok: false, errors: { file: "required" } }, "шинэд файл заавал");
+});

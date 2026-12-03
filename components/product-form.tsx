@@ -1,6 +1,7 @@
 "use client";
 
-// Бүтээгдэхүүн оруулах форм — multipart-аар /api/seller/products руу. Шалгалт серверт (lib/products/validate.ts).
+// Бүтээгдэхүүн оруулах / засах форм — multipart-аар /api/seller/products (шинэ) эсвэл .../<id>/edit (засвар).
+// Шалгалт серверт (lib/products/validate.ts). Засварт файл сонгохгүй бол одоогийнх хэвээр.
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import s from "./site/site.module.css";
@@ -21,7 +22,20 @@ export interface ProductFormLabels {
   submit: string;
   sending: string;
   done: string;
+  /** Засварт: одоогийн файлын тайлбар, хадгалах товч, амжилтын текст. */
+  fileKeep?: string;
+  save?: string;
+  saved?: string;
   errors: Record<"required" | "invalid" | "tooLong" | "tooLarge" | "fileType" | "seller" | "server", string>;
+}
+
+type Text = { name: string; summary: string; description: string };
+export interface ProductFormInitial {
+  id: string;
+  priceMnt: number | null;
+  hasCode: boolean;
+  fileName: string | null;
+  texts: Partial<Record<"mn" | "en" | "ru" | "zh", Text>>;
 }
 
 const OTHER = [
@@ -30,7 +44,9 @@ const OTHER = [
   ["zh", "中文"],
 ] as const;
 
-export function ProductForm({ labels }: { labels: ProductFormLabels }) {
+export function ProductForm({ labels, initial }: { labels: ProductFormLabels; initial?: ProductFormInitial }) {
+  const editing = Boolean(initial);
+  const text = (locale: keyof ProductFormInitial["texts"], field: keyof Text) => initial?.texts[locale]?.[field] ?? "";
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [failed, setFailed] = useState<string | null>(null);
@@ -45,10 +61,11 @@ export function ProductForm({ labels }: { labels: ProductFormLabels }) {
     setFailed(null);
     setDone(false);
     try {
-      const res = await fetch("/api/seller/products", { method: "POST", body: new FormData(form) });
+      const url = initial ? `/api/seller/products/${initial.id}/edit` : "/api/seller/products";
+      const res = await fetch(url, { method: "POST", body: new FormData(form) });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: Errors; failed?: string };
       if (data.ok) {
-        form.reset();
+        if (!initial) form.reset();
         setDone(true);
         router.refresh();
       } else if (data.errors) setErrors(data.errors);
@@ -70,55 +87,58 @@ export function ProductForm({ labels }: { labels: ProductFormLabels }) {
       <div className={s.formGrid}>
         <label className={`${s.field} ${s.formWide}`}>
           {labels.name}
-          <input className={s.fieldInput} name="name_mn" maxLength={80} required />
+          <input className={s.fieldInput} name="name_mn" maxLength={80} required defaultValue={text("mn", "name")} />
           {err("name")}
         </label>
         <label className={`${s.field} ${s.formWide}`}>
           {labels.summary}
-          <input className={s.fieldInput} name="summary_mn" maxLength={200} required />
+          <input className={s.fieldInput} name="summary_mn" maxLength={200} required defaultValue={text("mn", "summary")} />
           {err("summary")}
         </label>
         <label className={`${s.field} ${s.formWide}`}>
           {labels.description}
-          <textarea className={s.fieldInput} name="description_mn" maxLength={4000} rows={6} required />
+          <textarea className={s.fieldInput} name="description_mn" maxLength={4000} rows={6} required defaultValue={text("mn", "description")} />
           {err("description")}
         </label>
         <label className={s.field}>
           {labels.price}
-          <input className={s.fieldInput} name="priceMnt" inputMode="numeric" required />
+          <input className={s.fieldInput} name="priceMnt" inputMode="numeric" required defaultValue={initial?.priceMnt ?? ""} />
           <span className={st.fieldHint}>{labels.priceHint}</span>
           {err("priceMnt")}
         </label>
         <label className={s.field}>
           {labels.file}
-          <input className={`${s.fieldInput} ${st.fileInput}`} name="file" type="file" accept=".zip,.skill,.md,.txt,.pdf,.json" required />
-          <span className={st.fieldHint}>{labels.fileHint}</span>
+          <input className={`${s.fieldInput} ${st.fileInput}`} name="file" type="file" accept=".zip,.skill,.md,.txt,.pdf,.json" required={!editing} />
+          <span className={st.fieldHint}>
+            {editing && initial?.fileName && labels.fileKeep ? `${labels.fileKeep.replace("{file}", initial.fileName)} · ` : ""}
+            {labels.fileHint}
+          </span>
           {err("file")}
         </label>
       </div>
 
       <label className={s.formCheck}>
-        <input type="checkbox" name="hasCode" />
+        <input type="checkbox" name="hasCode" defaultChecked={initial?.hasCode ?? false} />
         <span>{labels.hasCode}</span>
       </label>
 
-      <details className={st.moreLanguages}>
+      <details className={st.moreLanguages} open={OTHER.some(([code]) => Boolean(initial?.texts[code]))}>
         <summary>{labels.otherLanguages}</summary>
         {OTHER.map(([code, title]) => (
           <fieldset key={code} className={st.languageSet}>
             <legend>{title}</legend>
-            <input className={s.fieldInput} name={`name_${code}`} maxLength={80} placeholder={labels.name} aria-label={`${labels.name} (${title})`} />
-            <input className={s.fieldInput} name={`summary_${code}`} maxLength={200} placeholder={labels.summary} aria-label={`${labels.summary} (${title})`} />
-            <textarea className={s.fieldInput} name={`description_${code}`} maxLength={4000} rows={3} placeholder={labels.description} aria-label={`${labels.description} (${title})`} />
+            <input className={s.fieldInput} name={`name_${code}`} defaultValue={text(code, "name")} maxLength={80} placeholder={labels.name} aria-label={`${labels.name} (${title})`} />
+            <input className={s.fieldInput} name={`summary_${code}`} defaultValue={text(code, "summary")} maxLength={200} placeholder={labels.summary} aria-label={`${labels.summary} (${title})`} />
+            <textarea className={s.fieldInput} name={`description_${code}`} defaultValue={text(code, "description")} maxLength={4000} rows={3} placeholder={labels.description} aria-label={`${labels.description} (${title})`} />
           </fieldset>
         ))}
       </details>
 
       {failed && <p className={st.fieldError} role="alert">{labels.errors[failed as "seller" | "server"]}</p>}
-      {done && <p className={`${s.formStatus} ${s.formStatusOk}`} role="status">{labels.done}</p>}
+      {done && <p className={`${s.formStatus} ${s.formStatusOk}`} role="status">{editing ? labels.saved ?? labels.done : labels.done}</p>}
       <div>
         <button type="submit" className={s.btn} disabled={pending}>
-          {pending ? labels.sending : labels.submit}
+          {pending ? labels.sending : editing ? labels.save ?? labels.submit : labels.submit}
         </button>
       </div>
     </form>

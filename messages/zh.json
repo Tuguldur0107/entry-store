@@ -182,13 +182,20 @@
       "otherLanguages": "其他语言（可选）",
       "submit": "发布",
       "sending": "上传中…",
-      "done": "已发布。"
+      "done": "已发布。",
+      "fileKeep": "当前文件：{file} — 不替换请留空",
+      "save": "保存",
+      "saved": "已保存。"
     },
     "errors": {
       "tooLarge": "文件超过 10 MB",
       "fileType": "不允许此文件类型",
       "seller": "只有认证卖家可以添加产品。"
-    }
+    },
+    "edit": "编辑",
+    "editTitle": "编辑产品",
+    "editLead": "更改适用于新订单。已购买者将下载新文件。",
+    "back": "← 我的产品"
   },
   "order": {
     "title": {

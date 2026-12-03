@@ -182,13 +182,20 @@
       "otherLanguages": "Other languages (optional)",
       "submit": "Publish",
       "sending": "Uploading…",
-      "done": "Published."
+      "done": "Published.",
+      "fileKeep": "Current file: {file} — leave empty to keep it",
+      "save": "Save",
+      "saved": "Saved."
     },
     "errors": {
       "tooLarge": "The file is larger than 10 MB",
       "fileType": "This file type is not allowed",
       "seller": "Only verified sellers can add products."
-    }
+    },
+    "edit": "Edit",
+    "editTitle": "Edit product",
+    "editLead": "Changes apply to new orders. Existing buyers download the new file.",
+    "back": "← My products"
   },
   "order": {
     "title": {

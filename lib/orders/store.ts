@@ -3,6 +3,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
+import { notifyTeam } from "@/lib/notify";
 import { entitlements, orderItems, orders, products, productTranslations, sellers } from "@/lib/db/schema";
 import type { StoreSession } from "@/lib/auth/session";
 import { storeRatesAt } from "@/lib/catalog/load";
@@ -134,6 +135,20 @@ export interface PaidInput {
  * дүн зөрвөл `failed` + шалтгаан (эрх олгохгүй). Хугацаа дууссан захиалгад ирсэн төлбөр ч `paid`.
  */
 export async function markOrderPaid(orderId: string, input: PaidInput): Promise<{ status: string; changed: boolean }> {
+  const result = await markOrderPaidTx(orderId, input);
+  // Commit-ийн ДАРАА, шидэхгүй — мэдэгдэл төлбөрийг хэзээ ч унагахгүй.
+  if (result.changed) {
+    const amount = input.paidAmount == null ? "—" : `${Math.round(input.paidAmount).toLocaleString("en-US")}₮`;
+    await notifyTeam(
+      result.status === "paid"
+        ? `💳 Захиалга төлөгдлөө ${amount} (${input.source}) — #${orderId.slice(0, 8)}. eBarimt-ийг Console → Орлого, eBarimt-ээс`
+        : `⚠️ Захиалгын дүн зөрсөн ${amount} — #${orderId.slice(0, 8)}. Мөнгө орсон, гараар шийднэ`
+    );
+  }
+  return result;
+}
+
+async function markOrderPaidTx(orderId: string, input: PaidInput): Promise<{ status: string; changed: boolean }> {
   return getDb().transaction(async (tx) => {
     const [order] = await tx.select().from(orders).where(eq(orders.id, orderId)).for("update").limit(1);
     if (!order) return { status: "missing", changed: false };
