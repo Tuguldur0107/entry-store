@@ -1,4 +1,4 @@
-// POST /api/platform/sellers/<id> { action: approve | suspend | reinstate, actor, note? } — Entry Console.
+// POST /api/platform/sellers/<id> { action: approve | reject | suspend | reinstate, actor, note? } — reject/suspend-д note ЗААВАЛ — Entry Console.
 import { NextResponse } from "next/server";
 import { platformAuthorized } from "@/lib/platform-auth";
 import { transitionSeller } from "@/lib/seller/store";
@@ -16,7 +16,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ ok: false, error: "bad_request" }, { status: 400 });
   const actor = typeof body.actor === "string" && body.actor.trim() ? body.actor.trim().slice(0, 100) : "console";
   const note = typeof body.note === "string" && body.note.trim() ? body.note.trim().slice(0, 500) : null;
-  if (body.action === "suspend" && !note) return NextResponse.json({ ok: false, error: "note_required" }, { status: 400 });
+  if ((body.action === "suspend" || body.action === "reject") && !note) return NextResponse.json({ ok: false, error: "note_required" }, { status: 400 });
 
   const result = await transitionSeller(id, body.action, actor, note);
   if (!result.ok) return NextResponse.json({ ok: false, error: result.code }, { status: result.code === "not_found" ? 404 : 409 });

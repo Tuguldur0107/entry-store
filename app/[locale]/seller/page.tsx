@@ -66,7 +66,7 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
             <div><dt>{t("form.displayName")}</dt><dd>{seller.displayName}</dd></div>
             <div><dt>{t("legalName")}</dt><dd>{seller.legalName}</dd></div>
             <div><dt>{t("form.contactEmail")}</dt><dd>{seller.contactEmail}</dd></div>
-            {seller.status === "suspended" && seller.reviewNote ? <div><dt>{t("reason")}</dt><dd>{seller.reviewNote}</dd></div> : null}
+            {(seller.status === "suspended" || seller.status === "rejected") && seller.reviewNote ? <div><dt>{t("reason")}</dt><dd>{seller.reviewNote}</dd></div> : null}
           </dl>
         </section>
       ) : (

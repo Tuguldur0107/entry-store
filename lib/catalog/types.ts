@@ -7,7 +7,7 @@ export const DEFAULT_LOCALE: Locale = "mn";
 export const PRODUCT_KINDS = ["entry_plan", "skill_pack", "custom_package", "service"] as const;
 export type ProductKind = (typeof PRODUCT_KINDS)[number];
 
-export const SELLER_STATUSES = ["pending", "approved", "suspended"] as const;
+export const SELLER_STATUSES = ["pending", "approved", "suspended", "rejected"] as const;
 export type SellerStatus = (typeof SELLER_STATUSES)[number];
 
 /** Бүтээгдэхүүний хуудасны бүтэцтэй агуулга — бүгд сонголтоор, зохиомол тоо/гэрчлэл ХОРИОТОЙ. */
