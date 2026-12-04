@@ -78,3 +78,12 @@ export const SELLER_TRANSITIONS = {
 } as const;
 export type SellerAction = keyof typeof SELLER_TRANSITIONS;
 export const isSellerAction = (v: unknown): v is SellerAction => typeof v === "string" && v in SELLER_TRANSITIONS;
+
+/** Шилжүүлэх данс — банкны нэр 2–60, дансны дугаар (зай хасаж) 6–34 үсэг/тоо (IBAN MN… ч болно). Буруу бол null. */
+export function validatePayoutAccount(input: { bank: unknown; account: unknown }): { bank: string; account: string } | null {
+  const bank = typeof input.bank === "string" ? input.bank.trim().replace(/\s+/g, " ") : "";
+  const account = typeof input.account === "string" ? input.account.replace(/[\s-]/g, "").toUpperCase() : "";
+  if (bank.length < 2 || bank.length > 60) return null;
+  if (!/^[A-Z0-9]{6,34}$/.test(account)) return null;
+  return { bank, account };
+}

@@ -71,3 +71,11 @@ export async function transitionSeller(id: string, action: SellerAction, actor: 
   console.log(`[seller] ${action} id=${id} actor=${actor}`);
   return { ok: true, seller: updated };
 }
+
+/** Шилжүүлэх данс — ЗӨВХӨН өөрийн seller мөр (дуудагч батлагдсан эсэхийг шалгана). */
+export async function setPayoutAccount(sellerId: string, account: { bank: string; account: string }): Promise<void> {
+  await getDb()
+    .update(sellers)
+    .set({ payoutBankName: account.bank, payoutAccountNo: account.account, updatedAt: new Date() })
+    .where(eq(sellers.id, sellerId));
+}

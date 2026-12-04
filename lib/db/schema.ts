@@ -185,7 +185,7 @@ export const orderItems = pgTable(
   (t) => [index("order_items_seller_idx").on(t.sellerId), index("order_items_payout_idx").on(t.payoutId)]
 );
 
-/** Seller-ийн сарын тооцоо (Ф3). */
+/** Seller-ийн сарын тооцоо (Ф3, lib/payouts/). Үе = periodFrom..periodTo (УБ-ын хуанлийн сар). */
 export const payouts = pgTable(
   "payouts",
   {
@@ -196,8 +196,11 @@ export const payouts = pgTable(
     periodFrom: date("period_from").notNull(),
     periodTo: date("period_to").notNull(),
     amountMnt: bigint("amount_mnt", { mode: "bigint" }).notNull(),
-    /** draft | approved | paid */
+    /** held | draft | paid | cancelled — lib/payouts/plan.ts PAYOUT_TRANSITIONS */
     status: text("status").notNull().default("draft"),
+    itemCount: integer("item_count").notNull().default(0),
+    /** held-ийн шалтгаан / цуцалсан, хүлээлтээс гаргасан тэмдэглэл */
+    note: text("note"),
     bankRef: text("bank_ref"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
     createdAt: createdAt(),

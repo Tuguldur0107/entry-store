@@ -29,6 +29,13 @@
       "when": 1796127359815,
       "tag": "0003_products_checkout",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796353527019,
+      "tag": "0004_payouts",
+      "breakpoints": true
     }
   ]
 }
