@@ -158,6 +158,11 @@
         "label": "Suspended",
         "title": "Account suspended",
         "body": "Contact the Entry team for details."
+      },
+      "rejected": {
+        "label": "Rejected",
+        "title": "Application rejected",
+        "body": "See the reason below. Questions: support@entry.mn."
       }
     },
     "logout": "Sign out"

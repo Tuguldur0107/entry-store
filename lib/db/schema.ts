@@ -39,7 +39,7 @@ export const sellers = pgTable(
     /** ТТД / РД — payout, eBarimt-д. Нийтэд ХАРУУЛАХГҮЙ. */
     registerNo: text("register_no"),
     isVatPayer: boolean("is_vat_payer").notNull().default(false),
-    /** pending | approved | suspended */
+    /** pending | approved | suspended | rejected */
     status: text("status").notNull().default("pending"),
     approvedAt: timestamp("approved_at", { withTimezone: true }),
     approvedBy: text("approved_by"),

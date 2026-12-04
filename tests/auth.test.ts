@@ -65,7 +65,9 @@ test("хүсэлт: алдаанууд кодоор", () => {
 });
 
 test("төлөв: зөвхөн бүртгэлтэй шилжилт", () => {
-  assert.deepEqual(Object.keys(SELLER_TRANSITIONS), ["approve", "suspend", "reinstate"]);
+  assert.deepEqual(Object.keys(SELLER_TRANSITIONS), ["approve", "reject", "suspend", "reinstate"]);
+  assert.deepEqual(SELLER_TRANSITIONS.reject, { from: ["pending"], to: "rejected" });
+  assert.deepEqual([...SELLER_TRANSITIONS.approve.from], ["pending", "rejected"], "татгалзсаныг дахин авч үзэж батална");
   assert.equal(isSellerAction("approve"), true);
   assert.equal(isSellerAction("delete"), false);
 });

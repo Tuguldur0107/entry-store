@@ -158,6 +158,11 @@
         "label": "已暂停",
         "title": "账户已暂停",
         "body": "详情请联系 Entry 团队。"
+      },
+      "rejected": {
+        "label": "已拒绝",
+        "title": "申请被拒绝",
+        "body": "原因见下方。如有疑问请联系 support@entry.mn。"
       }
     },
     "logout": "退出"

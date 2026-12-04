@@ -72,7 +72,9 @@ export function validateApplication(input: Record<string, unknown>): { ok: true;
 
 /** Төлөвийн шилжилт — Entry баг (platform API). Бүртгэлгүй шилжилт ХОРИОТОЙ. */
 export const SELLER_TRANSITIONS = {
-  approve: { from: ["pending"], to: "approved" },
+  // Татгалзсан хүсэлтийг дараа нь дахин авч үзэж батлах боломжтой (хэрэглэгч бүрд нэг seller мөр).
+  approve: { from: ["pending", "rejected"], to: "approved" },
+  reject: { from: ["pending"], to: "rejected" },
   suspend: { from: ["approved"], to: "suspended" },
   reinstate: { from: ["suspended"], to: "approved" },
 } as const;
