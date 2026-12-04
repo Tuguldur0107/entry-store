@@ -9,6 +9,7 @@ import { ProductForm } from "@/components/product-form";
 import { Link } from "@/i18n/navigation";
 import { listSellerProducts } from "@/lib/products/store";
 import { productFormLabels } from "@/lib/products/form-labels";
+import { sellerPayoutSummary } from "@/lib/payouts/store";
 import s from "@/components/site/site.module.css";
 import st from "@/components/site/store.module.css";
 
@@ -20,8 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title"), robots: { index: false } };
 }
 
-export default async function SellerPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function SellerPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ account?: string }>;
+}) {
   const { locale } = await params;
+  const { account: accountResult } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("seller");
   const session = await currentSession();
@@ -50,7 +58,10 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
   const seller = await findSellerByUser(session.sub);
   const approved = seller?.status === "approved";
   const own = approved ? await listSellerProducts(seller.id) : [];
+  const payout = approved ? await sellerPayoutSummary(seller.id) : null;
   const p = await getTranslations("sellerProducts");
+  const pay = await getTranslations("sellerPayouts");
+  const mnt = (n: number) => `${n.toLocaleString("en-US")}₮`;
 
   return (
     <div className={`${s.narrow} ${st.sellerPage}`}>
@@ -122,6 +133,43 @@ export default async function SellerPage({ params }: { params: Promise<{ locale:
               </ul>
             )}
           </section>
+          {payout ? (
+            <section className={st.block}>
+              <h2 className={s.h3}>{pay("title")}</h2>
+              <p className={s.sub}>{pay("lead", { unpaid: mnt(payout.unpaidMnt) })}</p>
+              {payout.payouts.length > 0 ? (
+                <ul className={st.ownList}>
+                  {payout.payouts.map((row) => (
+                    <li key={row.periodFrom}>
+                      <span className={st.ownName}>
+                        <span>{row.periodFrom.slice(0, 7)}</span>
+                        <small>{mnt(row.amountMnt)}</small>
+                      </span>
+                      <span className={`${s.status} ${row.status === "paid" ? s.statusLive : s.statusSoon}`}>{pay(`status.${row.status}`)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <form method="post" action="/api/seller/payout-account" className={s.form}>
+                <input type="hidden" name="next" value={`/${locale}/seller`} />
+                <div className={s.formGrid}>
+                  <label className={s.field}>
+                    {pay("bank")}
+                    <input className={s.fieldInput} name="bank" maxLength={60} defaultValue={seller.payoutBankName ?? ""} required />
+                  </label>
+                  <label className={s.field}>
+                    {pay("account")}
+                    <input className={s.fieldInput} name="account" maxLength={40} defaultValue={seller.payoutAccountNo ?? ""} required />
+                  </label>
+                </div>
+                {accountResult === "saved" ? <p className={`${s.formStatus} ${s.formStatusOk}`} role="status">{pay("saved")}</p> : null}
+                {accountResult === "invalid" ? <p className={st.fieldError} role="alert">{pay("invalid")}</p> : null}
+                <div>
+                  <button type="submit" className={s.btn}>{pay("saveAccount")}</button>
+                </div>
+              </form>
+            </section>
+          ) : null}
           <section className={st.block}>
             <h2 className={s.h3}>{p("new")}</h2>
             <ProductForm labels={await productFormLabels()} />

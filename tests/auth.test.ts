@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { openJson, openSession, safeNextPath, sealJson } from "../lib/auth/session.ts";
 import { openStoreIdentity, sealStoreIdentity, STORE_SSO_VERSION } from "../lib/auth/sso-token.ts";
 import { platformAuthorized } from "../lib/platform-auth.ts";
-import { isSellerAction, SELLER_TRANSITIONS, validateApplication } from "../lib/seller/validate.ts";
+import { isSellerAction, SELLER_TRANSITIONS, validateApplication, validatePayoutAccount } from "../lib/seller/validate.ts";
 
 const SECRET = "k".repeat(40);
 
@@ -70,4 +70,12 @@ test("төлөв: зөвхөн бүртгэлтэй шилжилт", () => {
   assert.deepEqual([...SELLER_TRANSITIONS.approve.from], ["pending", "rejected"], "татгалзсаныг дахин авч үзэж батална");
   assert.equal(isSellerAction("approve"), true);
   assert.equal(isSellerAction("delete"), false);
+});
+
+test("шилжүүлэх данс — зай/зураас хасна, буруу бол null", () => {
+  assert.deepEqual(validatePayoutAccount({ bank: " Хаан  банк ", account: "5000 123-456" }), { bank: "Хаан банк", account: "5000123456" });
+  assert.deepEqual(validatePayoutAccount({ bank: "Голомт", account: "mn12 0015 00 1234567890" })?.account, "MN12001500123456789" + "0");
+  assert.equal(validatePayoutAccount({ bank: "Х", account: "5000123456" }), null);
+  assert.equal(validatePayoutAccount({ bank: "Хаан", account: "123" }), null);
+  assert.equal(validatePayoutAccount({ bank: "Хаан", account: "5000.123456" }), null);
 });

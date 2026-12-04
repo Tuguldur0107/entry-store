@@ -232,5 +232,19 @@
     "browse": "浏览产品",
     "download": "下载",
     "logout": "退出"
+  },
+  "sellerPayouts": {
+    "title": "结算",
+    "lead": "未结算余额：{unpaid}。每月结算，付款 7 天后转账（10,000₮ 以上）。银行手续费由 Entry 承担。",
+    "status": {
+      "held": "暂缓",
+      "draft": "待转账",
+      "paid": "已转账"
+    },
+    "bank": "银行",
+    "account": "账号",
+    "saveAccount": "保存账户",
+    "saved": "账户已保存。",
+    "invalid": "银行名称或账号无效。"
   }
 }

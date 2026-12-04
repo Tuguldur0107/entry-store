@@ -232,5 +232,19 @@
     "browse": "Browse products",
     "download": "Download",
     "logout": "Sign out"
+  },
+  "sellerPayouts": {
+    "title": "Payouts",
+    "lead": "Unpaid balance: {unpaid}. Paid monthly, 7 days after payment (over 10,000₮). Entry covers bank fees.",
+    "status": {
+      "held": "On hold",
+      "draft": "Ready to transfer",
+      "paid": "Paid"
+    },
+    "bank": "Bank",
+    "account": "Account number",
+    "saveAccount": "Save account",
+    "saved": "Account saved.",
+    "invalid": "Bank name or account number is invalid."
   }
 }
