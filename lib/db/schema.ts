@@ -206,6 +206,8 @@ export const payouts = pgTable(
     requiresInvoice: boolean("requires_invoice").notNull().default(false),
     sellerEbarimtNo: text("seller_ebarimt_no"),
     sellerInvoicedAt: timestamp("seller_invoiced_at", { withTimezone: true }),
+    /** Өмнө шилжүүлсэн борлуулалтын буцаалтын суутгал (payout_adjustments) — amountMnt-ээс аль хэдийн хасагдсан. */
+    deductedMnt: bigint("deducted_mnt", { mode: "bigint" }).notNull().default(sql`0`),
     /** held-ийн шалтгаан / цуцалсан, хүлээлтээс гаргасан тэмдэглэл */
     note: text("note"),
     bankRef: text("bank_ref"),
@@ -230,8 +232,69 @@ export const entitlements = pgTable(
     buyerEntryUserId: text("buyer_entry_user_id").notNull(),
     grantedAt: timestamp("granted_at", { withTimezone: true }).notNull().defaultNow(),
     revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    /** Худалдан авагч файлыг анх татсан мөч — буцаалтын хүсэлтэд Entry-д харагдана (seller өөрөө татсан нь орохгүй). */
+    firstDownloadedAt: timestamp("first_downloaded_at", { withTimezone: true }),
   },
   (t) => [uniqueIndex("entitlements_order_item_ux").on(t.orderItemId)]
+);
+
+/**
+ * Буцаалт (lib/refunds/) — захиалга бүрд НЭГ. requested → approved (эрх цуцлагдаж, seller-ийн тооцоо засагдана)
+ * → refunded (Entry банкаар буцааж шилжүүлсэн, лавлахтай); requested → rejected. QPay-д буцаалтын API байхгүй тул мөнгө гараар.
+ */
+export const refunds = pgTable(
+  "refunds",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    orderId: uuid("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "restrict" }),
+    buyerEntryUserId: text("buyer_entry_user_id").notNull(),
+    /** requested | approved | rejected | refunded — lib/refunds/policy.ts REFUND_TRANSITIONS */
+    status: text("status").notNull().default("requested"),
+    amountMnt: bigint("amount_mnt", { mode: "bigint" }).notNull(),
+    reason: text("reason").notNull(),
+    /** Мөнгө буцаах данс — худалдан авагч өгнө (QPay-ийн төлөгчийн данс бидэнд ирдэггүй). Нийтэд ХАРУУЛАХГҮЙ. */
+    bankName: text("bank_name").notNull(),
+    accountNo: text("account_no").notNull(),
+    accountHolder: text("account_holder").notNull(),
+    /** Хүсэлт гаргах мөчид файл татсан эсэх (snapshot). */
+    downloadedAt: timestamp("downloaded_at", { withTimezone: true }),
+    decisionNote: text("decision_note"),
+    bankRef: text("bank_ref"),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    refundedAt: timestamp("refunded_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("refunds_order_ux").on(t.orderId), index("refunds_buyer_idx").on(t.buyerEntryUserId)]
+);
+
+/**
+ * Seller-т АЛЬ ХЭДИЙН шилжүүлсэн мөрийн буцаалт → дараагийн тооцооноос суутгана (product owner 2026-12-17).
+ * appliedPayoutId = суутгагдсан тооцоо (null = хүлээгдэж буй); тооцоо цуцлагдвал null болж дахин хүлээнэ.
+ */
+export const payoutAdjustments = pgTable(
+  "payout_adjustments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    sellerId: uuid("seller_id")
+      .notNull()
+      .references(() => sellers.id, { onDelete: "restrict" }),
+    orderItemId: uuid("order_item_id")
+      .notNull()
+      .references(() => orderItems.id, { onDelete: "restrict" }),
+    refundId: uuid("refund_id")
+      .notNull()
+      .references(() => refunds.id, { onDelete: "restrict" }),
+    /** Суутгах дүн (эерэг) = тэр мөрийн seller-т өгсөн дүн; задаргаа нь НӨАТ төлөгчийн нэхэмжлэхэд. */
+    amountMnt: bigint("amount_mnt", { mode: "bigint" }).notNull(),
+    netMnt: bigint("net_mnt", { mode: "bigint" }).notNull(),
+    vatMnt: bigint("vat_mnt", { mode: "bigint" }).notNull(),
+    appliedPayoutId: uuid("applied_payout_id"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("payout_adjustments_item_ux").on(t.orderItemId), index("payout_adjustments_seller_idx").on(t.sellerId)]
 );
 
 /** Store-ийн тохиргоо (key → value) — Entry-ийн ТТД г.м., ЗӨВХӨН platform API (Console)-оор бичнэ. */

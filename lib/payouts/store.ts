@@ -3,7 +3,7 @@
 import "server-only";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { orderItems, orders, payouts, sellers, storeSettings } from "@/lib/db/schema";
+import { orderItems, orders, payoutAdjustments, payouts, sellers, storeSettings } from "@/lib/db/schema";
 import { notifyTeam } from "@/lib/notify";
 import {
   INVOICE_EDITABLE_STATUSES,
@@ -48,9 +48,21 @@ export async function runPayouts(period: string, now = new Date()): Promise<Payo
       .innerJoin(sellers, eq(sellers.id, orderItems.sellerId))
       .where(and(eq(orders.status, "paid"), isNull(orderItems.payoutId)))
       .for("update", { of: orderItems });
+    const deductions = await tx
+      .select({
+        id: payoutAdjustments.id,
+        sellerId: payoutAdjustments.sellerId,
+        amountMnt: payoutAdjustments.amountMnt,
+        netMnt: payoutAdjustments.netMnt,
+        vatMnt: payoutAdjustments.vatMnt,
+      })
+      .from(payoutAdjustments)
+      .where(isNull(payoutAdjustments.appliedPayoutId))
+      .for("update");
     const plan = planPayouts({
       period,
       now,
+      deductions,
       items: rows.filter((r) => r.paidAt).map((r) => ({ ...r, paidAt: r.paidAt as Date })),
     });
     let created = 0;
@@ -75,6 +87,7 @@ export async function runPayouts(period: string, now = new Date()): Promise<Payo
         itemCount: p.itemIds.length,
         netMnt: p.netMnt,
         vatMnt: p.vatMnt,
+        deductedMnt: p.deductedMnt,
         requiresInvoice: p.requiresInvoice,
         sellerEbarimtNo: null,
         sellerInvoicedAt: null,
@@ -87,6 +100,11 @@ export async function runPayouts(period: string, now = new Date()): Promise<Payo
         ? await tx.update(payouts).set(values).where(and(eq(payouts.id, existing.id), eq(payouts.status, "cancelled"))).returning({ id: payouts.id })
         : await tx.insert(payouts).values({ sellerId: p.sellerId, periodFrom: bounds.from, ...values }).returning({ id: payouts.id });
       await tx.update(orderItems).set({ payoutId: row.id }).where(and(inArray(orderItems.id, p.itemIds), isNull(orderItems.payoutId)));
+      if (p.deductionIds.length > 0)
+        await tx
+          .update(payoutAdjustments)
+          .set({ appliedPayoutId: row.id })
+          .where(and(inArray(payoutAdjustments.id, p.deductionIds), isNull(payoutAdjustments.appliedPayoutId)));
       created += 1;
       if (p.status === "held") held += 1;
       total += p.amountMnt;
@@ -125,6 +143,7 @@ export interface PayoutView {
   requiresInvoice: boolean;
   sellerEbarimtNo: string | null;
   sellerInvoicedAt: Date | null;
+  deductedMnt: string;
   itemCount: number;
   status: string;
   note: string | null;
@@ -158,6 +177,7 @@ export async function listPayouts(limit = 500): Promise<PayoutView[]> {
     requiresInvoice: p.requiresInvoice,
     sellerEbarimtNo: p.sellerEbarimtNo,
     sellerInvoicedAt: p.sellerInvoicedAt,
+    deductedMnt: p.deductedMnt.toString(),
     itemCount: p.itemCount,
     status: p.status,
     note: p.note,
@@ -194,7 +214,11 @@ export async function transitionPayout(id: string, action: PayoutAction, input: 
       .where(and(eq(payouts.id, id), inArray(payouts.status, [...rule.from])))
       .returning({ id: payouts.id });
     if (!updated) return { ok: false, code: "state_changed" } as const;
-    if (action === "cancel") await tx.update(orderItems).set({ payoutId: null }).where(eq(orderItems.payoutId, id));
+    if (action === "cancel") {
+      await tx.update(orderItems).set({ payoutId: null }).where(eq(orderItems.payoutId, id));
+      // Суутгал дахин хүлээгдэнэ — дараагийн тооцоонд орно.
+      await tx.update(payoutAdjustments).set({ appliedPayoutId: null }).where(eq(payoutAdjustments.appliedPayoutId, id));
+    }
     return { ok: true } as const;
   });
 }
@@ -214,16 +238,21 @@ export interface SellerPayoutRow {
 
 export async function sellerPayoutSummary(sellerId: string): Promise<{ unpaidMnt: number; payouts: SellerPayoutRow[] }> {
   const db = getDb();
-  const [[open], list] = await Promise.all([
+  const [[open], [pending], list] = await Promise.all([
     db
       .select({ sum: sql<string>`coalesce(sum(${orderItems.sellerPayoutMnt}), 0)::text` })
       .from(orderItems)
       .innerJoin(orders, eq(orders.id, orderItems.orderId))
       .where(and(eq(orderItems.sellerId, sellerId), eq(orders.status, "paid"), isNull(orderItems.payoutId))),
+    db
+      .select({ sum: sql<string>`coalesce(sum(${payoutAdjustments.amountMnt}), 0)::text` })
+      .from(payoutAdjustments)
+      .where(and(eq(payoutAdjustments.sellerId, sellerId), isNull(payoutAdjustments.appliedPayoutId))),
     db.select().from(payouts).where(eq(payouts.sellerId, sellerId)).orderBy(desc(payouts.periodFrom)).limit(24),
   ]);
   return {
-    unpaidMnt: Number(open?.sum ?? 0),
+    /** Олгоогүй мөрүүд − хүлээгдэж буй буцаалтын суутгал (сөрөг байж болно). */
+    unpaidMnt: Number(open?.sum ?? 0) - Number(pending?.sum ?? 0),
     payouts: list
       .filter((p) => p.status !== "cancelled")
       .map((p) => ({

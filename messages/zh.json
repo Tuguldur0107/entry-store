@@ -258,5 +258,31 @@
     "invoiceSaved": "发票已登记。",
     "invoiceInvalid": "票据编号须为 33 位数字。",
     "invoiceLocked": "此结算无法添加发票。"
+  },
+  "refund": {
+    "title": "申请退款",
+    "lead": "请在付款后 {days} 天内申请。Entry 团队会审核每个申请；批准后款项将转回您的账户。",
+    "deadline": "申请截止日期：{date}",
+    "reason": "原因",
+    "bank": "银行",
+    "account": "账号",
+    "holder": "账户持有人姓名",
+    "submit": "提交申请",
+    "back": "返回",
+    "request": "申请退款",
+    "sent": "退款申请已提交，Entry 团队将进行审核。",
+    "invalid": "请填写原因（至少 10 个字符）、银行、账号和账户持有人。",
+    "blocked": {
+      "not_paid": "此订单无法退款。",
+      "window_closed": "退款期限已过。",
+      "exists": "此订单已提交过退款申请。",
+      "not_found": "未找到订单。"
+    },
+    "status": {
+      "requested": "退款审核中",
+      "approved": "退款已批准 — 正在转账",
+      "rejected": "退款被拒绝",
+      "refunded": "已退款"
+    }
   }
 }

@@ -55,9 +55,22 @@ export interface PayableItem {
   paidAt: Date;
 }
 
+/** Өмнө шилжүүлсэн борлуулалтын буцаалт — дараагийн тооцооноос суутгана (lib/refunds/, product owner 2026-12-17). */
+export interface PendingDeduction {
+  id: string;
+  sellerId: string;
+  amountMnt: bigint;
+  netMnt: bigint;
+  vatMnt: bigint;
+}
+
 export interface PlannedPayout {
   sellerId: string;
   itemIds: string[];
+  /** Энэ тооцоонд суутгагдсан буцаалтууд (payout_adjustments). */
+  deductionIds: string[];
+  deductedMnt: bigint;
+  /** Олгох дүн = мөрүүдийн нийлбэр − суутгал. */
   amountMnt: bigint;
   netMnt: bigint;
   vatMnt: bigint;
@@ -79,7 +92,7 @@ export interface PayoutPlan {
  * Тухайн үеийн тооцоог төлөвлөнө. `items` = payout-д холбогдоогүй, ТӨЛӨГДСӨН захиалгын мөрүүд.
  * Entry-ийн өөрийн бүтээгдэхүүн (kind "entry") тооцоонд орохгүй.
  */
-export function planPayouts(input: { items: PayableItem[]; period: string; now: Date }): PayoutPlan {
+export function planPayouts(input: { items: PayableItem[]; period: string; now: Date; deductions?: PendingDeduction[] }): PayoutPlan {
   const { end } = periodBounds(input.period);
   const dueBefore = input.now.getTime() - PAYOUT_POLICY.holdDays * DAY_MS;
   const bySeller = new Map<string, { kind: string; vatPayer: boolean; ids: string[]; amount: bigint; net: bigint; vat: bigint }>();
@@ -102,6 +115,12 @@ export function planPayouts(input: { items: PayableItem[]; period: string; now: 
   const payouts: PlannedPayout[] = [];
   const carried: PayoutPlan["carried"] = [];
   for (const [sellerId, e] of bySeller) {
+    // Суутгалыг БҮТНЭЭР нь хасна (хэсэгчлэхгүй); үлдэгдэл доод дүнд хүрэхгүй бол бүгд дараагийн үе рүү.
+    const mine = (input.deductions ?? []).filter((d) => d.sellerId === sellerId);
+    const deducted = mine.reduce((sum, d) => sum + d.amountMnt, 0n);
+    e.amount -= deducted;
+    e.net -= mine.reduce((sum, d) => sum + d.netMnt, 0n);
+    e.vat -= mine.reduce((sum, d) => sum + d.vatMnt, 0n);
     if (e.amount < PAYOUT_POLICY.minMnt) {
       carried.push({ sellerId, amountMnt: e.amount, itemCount: e.ids.length });
       continue;
@@ -110,6 +129,8 @@ export function planPayouts(input: { items: PayableItem[]; period: string; now: 
     payouts.push({
       sellerId,
       itemIds: e.ids,
+      deductionIds: mine.map((d) => d.id),
+      deductedMnt: deducted,
       amountMnt: e.amount,
       netMnt: e.net,
       vatMnt: e.vat,

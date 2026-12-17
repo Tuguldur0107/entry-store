@@ -43,6 +43,13 @@
       "when": 1797476583827,
       "tag": "0005_seller_invoices",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797480346923,
+      "tag": "0006_store_refunds",
+      "breakpoints": true
     }
   ]
 }

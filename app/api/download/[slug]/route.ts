@@ -6,6 +6,7 @@ import { currentSession } from "@/lib/auth/current";
 import { getDb } from "@/lib/db";
 import { products, sellers } from "@/lib/db/schema";
 import { hasEntitlement, loadProductFile } from "@/lib/products/store";
+import { markFirstDownload } from "@/lib/refunds/store";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!row || !(row.sellerUser === session.sub || (await hasEntitlement(session.sub, row.id)))) return NextResponse.json({ ok: false }, { status: 404 });
   const file = await loadProductFile(row.id);
   if (!file) return NextResponse.json({ ok: false }, { status: 404 });
+  // Худалдан авагч анх татсныг тэмдэглэнэ (буцаалтын шийдвэрт); seller өөрөө татсан нь орохгүй.
+  if (row.sellerUser !== session.sub) await markFirstDownload(session.sub, row.id);
   const ascii = file.fileName.replace(/[^\x20-\x7e]/g, "_");
   return new NextResponse(new Uint8Array(file.data), {
     headers: {
