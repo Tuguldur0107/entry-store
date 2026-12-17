@@ -234,31 +234,6 @@ export async function orderProduct(orderId: string, locale: string): Promise<Ord
   return { ...item, name };
 }
 
-export interface LibraryItem {
-  /** Нийтлэгдсэн эсэх — нуугдсан бүтээгдэхүүний хуудас нээгдэхгүй (татах эрх хэвээр). */
-  published: boolean;
-  productId: string;
-  slug: string;
-  name: string;
-  grantedAt: Date;
-}
-
-export async function listLibrary(entryUserId: string, locale: string): Promise<LibraryItem[]> {
-  const db = getDb();
-  const rows = await db
-    .select({ productId: entitlements.productId, slug: products.slug, grantedAt: entitlements.grantedAt, status: products.status })
-    .from(entitlements)
-    .innerJoin(products, eq(products.id, entitlements.productId))
-    .where(and(eq(entitlements.buyerEntryUserId, entryUserId), isNull(entitlements.revokedAt)))
-    .orderBy(desc(entitlements.grantedAt));
-  if (rows.length === 0) return [];
-  const names = await db.select().from(productTranslations);
-  return rows.map((r) => {
-    const mine = names.filter((n) => n.productId === r.productId);
-    return { productId: r.productId, slug: r.slug, grantedAt: r.grantedAt, published: r.status === "published", name: mine.find((n) => n.locale === locale)?.name ?? mine.find((n) => n.locale === "mn")?.name ?? r.slug };
-  });
-}
-
 /** Console / нягтлан бодогчид: захиалгууд хуваарилалттайгаа (QR, нууцгүй). */
 export async function listOrdersForPlatform(status?: string, limit = 200) {
   const db = getDb();

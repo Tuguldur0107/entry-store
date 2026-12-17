@@ -258,5 +258,31 @@
     "invoiceSaved": "Invoice recorded.",
     "invoiceInvalid": "The receipt ID must be 33 digits.",
     "invoiceLocked": "An invoice can't be added to this payout."
+  },
+  "refund": {
+    "title": "Request a refund",
+    "lead": "Request within {days} days of payment. The Entry team reviews each request; if approved, the money is transferred back to your account.",
+    "deadline": "Last day to request: {date}",
+    "reason": "Reason",
+    "bank": "Bank",
+    "account": "Account number",
+    "holder": "Account holder name",
+    "submit": "Send request",
+    "back": "Back",
+    "request": "Request refund",
+    "sent": "Refund request sent. The Entry team will review it.",
+    "invalid": "Enter a reason (at least 10 characters), bank, account number and account holder.",
+    "blocked": {
+      "not_paid": "This order can't be refunded.",
+      "window_closed": "The refund period has ended.",
+      "exists": "A refund has already been requested for this order.",
+      "not_found": "Order not found."
+    },
+    "status": {
+      "requested": "Refund pending",
+      "approved": "Refund approved — transfer in progress",
+      "rejected": "Refund declined",
+      "refunded": "Refunded"
+    }
   }
 }
