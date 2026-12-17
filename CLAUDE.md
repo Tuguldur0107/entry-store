@@ -37,7 +37,8 @@ CSS Modules + `--site-*` токен (entry.mn-ийн дизайны систем
   webhook гарын үсэг түүхий body дээр; QR / нууц platform API, логт гарахгүй; бусдын захиалга = 404
 - **Payout** (`lib/payouts/`): бодлого ЗӨВХӨН `planPayouts` + `PAYOUT_POLICY` (ЦЭВЭР); тооцоо үүсгэх НЭГ транзакц + advisory
   lock, идемпотент; хувь хүн seller ХХОАТ шийдэгдэх хүртэл `held` — суутгал ЗОХИОХГҮЙ; төлөв ЗӨВХӨН `PAYOUT_TRANSITIONS`-ээр,
-  уншсан төлөвтөө нөхцөлтэй; шилжүүлсэнд банкны лавлах ЗААВАЛ; удирдлага ЗӨВХӨН platform API (Console)
+  уншсан төлөвтөө нөхцөлтэй; шилжүүлсэнд банкны лавлах ЗААВАЛ; удирдлага ЗӨВХӨН platform API (Console); НӨАТ төлөгч seller-ийн тооцоо (`requiresInvoice`) seller-ийн eBarimt нэхэмжлэхийн ДДТД-гүй бол
+  ШИЛЖҮҮЛЭГДЭХГҮЙ (`markPaidBlocker`); Entry-ийн ТТД кодод бичихгүй — `store_settings` (Console-оос)
 - `hasCode` багцад худалдан авахаас өмнө анхааруулга ЗААВАЛ
 - Үнэ `null` = үнийн санал (0₮ БИШ)
 - **Дизайн = entry.mn-тэй НЭГ систем** (`docs/design.md`): өнгө/фонт/зай ЗӨВХӨН `styles/site-tokens.css`-ийн

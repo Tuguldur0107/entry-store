@@ -47,6 +47,11 @@ export interface PayableItem {
   /** company | individual | entry */
   sellerKind: string;
   payoutMnt: bigint;
+  /** Seller-ийн цэвэр (НӨАТ-гүй) ба НӨАТ — захиалгын мөрийн snapshot (splitSale). */
+  netMnt: bigint;
+  vatMnt: bigint;
+  /** Seller НӨАТ төлөгч эсэх (тооцоо үүсэх мөчид) — тэгвэл Entry-д eBarimt нэхэмжлэх ЗААВАЛ. */
+  sellerVatPayer: boolean;
   paidAt: Date;
 }
 
@@ -54,6 +59,10 @@ export interface PlannedPayout {
   sellerId: string;
   itemIds: string[];
   amountMnt: bigint;
+  netMnt: bigint;
+  vatMnt: bigint;
+  /** НӨАТ төлөгч seller — ДДТД-гүйгээр шилжүүлэхгүй (product owner 2026-12-17). */
+  requiresInvoice: boolean;
   status: "draft" | "held";
   holdReason: string | null;
 }
@@ -73,7 +82,7 @@ export interface PayoutPlan {
 export function planPayouts(input: { items: PayableItem[]; period: string; now: Date }): PayoutPlan {
   const { end } = periodBounds(input.period);
   const dueBefore = input.now.getTime() - PAYOUT_POLICY.holdDays * DAY_MS;
-  const bySeller = new Map<string, { kind: string; ids: string[]; amount: bigint }>();
+  const bySeller = new Map<string, { kind: string; vatPayer: boolean; ids: string[]; amount: bigint; net: bigint; vat: bigint }>();
   let notYetDue = 0;
   for (const item of input.items) {
     if (item.sellerKind === "entry") continue;
@@ -83,9 +92,11 @@ export function planPayouts(input: { items: PayableItem[]; period: string; now: 
       notYetDue += 1;
       continue;
     }
-    const entry = bySeller.get(item.sellerId) ?? { kind: item.sellerKind, ids: [], amount: 0n };
+    const entry = bySeller.get(item.sellerId) ?? { kind: item.sellerKind, vatPayer: item.sellerVatPayer, ids: [], amount: 0n, net: 0n, vat: 0n };
     entry.ids.push(item.itemId);
     entry.amount += item.payoutMnt;
+    entry.net += item.netMnt;
+    entry.vat += item.vatMnt;
     bySeller.set(item.sellerId, entry);
   }
   const payouts: PlannedPayout[] = [];
@@ -100,6 +111,9 @@ export function planPayouts(input: { items: PayableItem[]; period: string; now: 
       sellerId,
       itemIds: e.ids,
       amountMnt: e.amount,
+      netMnt: e.net,
+      vatMnt: e.vat,
+      requiresInvoice: e.vatPayer && e.vat > 0n,
       status: held ? "held" : "draft",
       holdReason: held ? INDIVIDUAL_HOLD_REASON : null,
     });
@@ -123,4 +137,26 @@ export const isPayoutAction = (v: unknown): v is PayoutAction => typeof v === "s
 export function parseBankRef(value: unknown): string | null {
   const v = typeof value === "string" ? value.trim() : "";
   return v.length >= 3 && v.length <= 64 && !/[\r\n]/.test(v) ? v : null;
+}
+
+// ─────────────── НӨАТ төлөгч seller-ийн нэхэмжлэх (product owner 2026-12-17) ───────────────
+
+/** Seller ДДТД-ээ оруулж болох төлөв — шилжүүлэхээс өмнө. */
+export const INVOICE_EDITABLE_STATUSES = ["held", "draft"] as const;
+
+/** «Шилжүүлсэн» хийх боломжгүй шалтгаан (null = болно). Store-ийн platform API ба Console хоёул энэ дүрмээр. */
+export function markPaidBlocker(p: { requiresInvoice: boolean; sellerEbarimtNo: string | null }): "invoice_required" | null {
+  return p.requiresInvoice && !p.sellerEbarimtNo ? "invoice_required" : null;
+}
+
+/** eBarimt-ийн ДДТД — 33 оронтой тоо (зай, зураас хасна). Буруу бол null. */
+export function parseEbarimtNo(value: unknown): string | null {
+  const v = typeof value === "string" ? value.replace(/[\s-]/g, "") : "";
+  return /^\d{33}$/.test(v) ? v : null;
+}
+
+/** Байгууллагын регистр / ТТД — 7–14 оронтой тоо. Буруу бол null (утга ТААХГҮЙ). */
+export function parseTin(value: unknown): string | null {
+  const v = typeof value === "string" ? value.replace(/\s/g, "") : "";
+  return /^\d{7,14}$/.test(v) ? v : null;
 }

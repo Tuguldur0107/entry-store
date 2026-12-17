@@ -199,6 +199,13 @@ export const payouts = pgTable(
     /** held | draft | paid | cancelled — lib/payouts/plan.ts PAYOUT_TRANSITIONS */
     status: text("status").notNull().default("draft"),
     itemCount: integer("item_count").notNull().default(0),
+    /** Seller-ийн цэвэр (НӨАТ-гүй) дүн ба НӨАТ — нэхэмжлэхийн задаргаа (захиалгын мөрийн snapshot-ын нийлбэр). */
+    netMnt: bigint("net_mnt", { mode: "bigint" }),
+    vatMnt: bigint("vat_mnt", { mode: "bigint" }),
+    /** НӨАТ төлөгч seller — Entry-д eBarimt нэхэмжлэх (ДДТД) өгөхөөс өмнө шилжүүлэхгүй. */
+    requiresInvoice: boolean("requires_invoice").notNull().default(false),
+    sellerEbarimtNo: text("seller_ebarimt_no"),
+    sellerInvoicedAt: timestamp("seller_invoiced_at", { withTimezone: true }),
     /** held-ийн шалтгаан / цуцалсан, хүлээлтээс гаргасан тэмдэглэл */
     note: text("note"),
     bankRef: text("bank_ref"),
@@ -226,6 +233,13 @@ export const entitlements = pgTable(
   },
   (t) => [uniqueIndex("entitlements_order_item_ux").on(t.orderItemId)]
 );
+
+/** Store-ийн тохиргоо (key → value) — Entry-ийн ТТД г.м., ЗӨВХӨН platform API (Console)-оор бичнэ. */
+export const storeSettings = pgTable("store_settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: updatedAt(),
+});
 
 /** Бүтээгдэхүүний татах файл — бүтээгдэхүүн бүрд НЭГ (одоогийн хувилбар). Зөвхөн эрхтэй хүнд (lib/products/access). */
 export const productFiles = pgTable("product_files", {
