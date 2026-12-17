@@ -9,7 +9,9 @@ import { ProductForm } from "@/components/product-form";
 import { Link } from "@/i18n/navigation";
 import { listSellerProducts } from "@/lib/products/store";
 import { productFormLabels } from "@/lib/products/form-labels";
-import { sellerPayoutSummary } from "@/lib/payouts/store";
+import { ENTRY_TIN_KEY, getStoreSetting, sellerPayoutSummary } from "@/lib/payouts/store";
+import { INVOICE_EDITABLE_STATUSES } from "@/lib/payouts/plan";
+import { COMPANY_LEGAL_NAME } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 import st from "@/components/site/store.module.css";
 
@@ -26,10 +28,10 @@ export default async function SellerPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ account?: string }>;
+  searchParams: Promise<{ account?: string; invoice?: string }>;
 }) {
   const { locale } = await params;
-  const { account: accountResult } = await searchParams;
+  const { account: accountResult, invoice: invoiceResult } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("seller");
   const session = await currentSession();
@@ -61,6 +63,10 @@ export default async function SellerPage({
   const payout = approved ? await sellerPayoutSummary(seller.id) : null;
   const p = await getTranslations("sellerProducts");
   const pay = await getTranslations("sellerPayouts");
+  const invoiceRows = (payout?.payouts ?? []).filter(
+    (r) => r.requiresInvoice && (INVOICE_EDITABLE_STATUSES as readonly string[]).includes(r.status)
+  );
+  const entryTin = invoiceRows.length > 0 ? await getStoreSetting(ENTRY_TIN_KEY) : null;
   const mnt = (n: number) => `${n.toLocaleString("en-US")}₮`;
 
   return (
@@ -140,15 +146,48 @@ export default async function SellerPage({
               {payout.payouts.length > 0 ? (
                 <ul className={st.ownList}>
                   {payout.payouts.map((row) => (
-                    <li key={row.periodFrom}>
+                    <li key={row.id}>
                       <span className={st.ownName}>
                         <span>{row.periodFrom.slice(0, 7)}</span>
-                        <small>{mnt(row.amountMnt)}</small>
+                        <small>
+                          {mnt(row.amountMnt)}
+                          {row.requiresInvoice ? ` · ${row.sellerEbarimtNo ? pay("invoiced", { no: row.sellerEbarimtNo }) : pay("invoiceNeeded")}` : ""}
+                        </small>
                       </span>
                       <span className={`${s.status} ${row.status === "paid" ? s.statusLive : s.statusSoon}`}>{pay(`status.${row.status}`)}</span>
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {invoiceRows.length > 0 ? (
+                <div className={st.block}>
+                  <h3 className={s.h3}>{pay("invoiceTitle")}</h3>
+                  <p className={s.sub}>{pay("invoiceLead")}</p>
+                  <p className={s.sub}>{pay("invoiceTo", { name: COMPANY_LEGAL_NAME, tin: entryTin ?? pay("tinUnknown") })}</p>
+                  {invoiceResult === "saved" ? <p className={`${s.formStatus} ${s.formStatusOk}`} role="status">{pay("invoiceSaved")}</p> : null}
+                  {invoiceResult === "invalid" ? <p className={st.fieldError} role="alert">{pay("invoiceInvalid")}</p> : null}
+                  {invoiceResult === "locked" ? <p className={st.fieldError} role="alert">{pay("invoiceLocked")}</p> : null}
+                  {invoiceRows.map((row) => (
+                    <form key={row.id} method="post" action={`/api/seller/payouts/${row.id}/invoice`} className={s.form}>
+                      <input type="hidden" name="next" value={`/${locale}/seller`} />
+                      <p className={s.sub}>
+                        {pay("invoiceAmounts", {
+                          period: row.periodFrom.slice(0, 7),
+                          net: mnt(row.netMnt ?? 0),
+                          vat: mnt(row.vatMnt ?? 0),
+                          total: mnt(row.amountMnt),
+                        })}
+                      </p>
+                      <label className={s.field}>
+                        {pay("ebarimtNo")}
+                        <input className={s.fieldInput} name="ebarimtNo" inputMode="numeric" maxLength={40} defaultValue={row.sellerEbarimtNo ?? ""} required />
+                      </label>
+                      <div>
+                        <button type="submit" className={s.btn}>{pay("sendInvoice")}</button>
+                      </div>
+                    </form>
+                  ))}
+                </div>
               ) : null}
               <form method="post" action="/api/seller/payout-account" className={s.form}>
                 <input type="hidden" name="next" value={`/${locale}/seller`} />

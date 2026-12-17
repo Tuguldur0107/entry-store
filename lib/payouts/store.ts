@@ -3,9 +3,16 @@
 import "server-only";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { orderItems, orders, payouts, sellers } from "@/lib/db/schema";
+import { orderItems, orders, payouts, sellers, storeSettings } from "@/lib/db/schema";
 import { notifyTeam } from "@/lib/notify";
-import { PAYOUT_TRANSITIONS, periodBounds, planPayouts, type PayoutAction } from "./plan";
+import {
+  INVOICE_EDITABLE_STATUSES,
+  markPaidBlocker,
+  PAYOUT_TRANSITIONS,
+  periodBounds,
+  planPayouts,
+  type PayoutAction,
+} from "./plan";
 
 const RUN_LOCK_KEY = 7_204_001; // pg_advisory_xact_lock — тооцоо үүсгэх НЭГ л зэрэг
 
@@ -26,7 +33,16 @@ export async function runPayouts(period: string, now = new Date()): Promise<Payo
   const result = await getDb().transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(${RUN_LOCK_KEY})`);
     const rows = await tx
-      .select({ itemId: orderItems.id, sellerId: orderItems.sellerId, sellerKind: sellers.kind, payoutMnt: orderItems.sellerPayoutMnt, paidAt: orders.paidAt })
+      .select({
+        itemId: orderItems.id,
+        sellerId: orderItems.sellerId,
+        sellerKind: sellers.kind,
+        sellerVatPayer: sellers.isVatPayer,
+        payoutMnt: orderItems.sellerPayoutMnt,
+        netMnt: orderItems.sellerNetMnt,
+        vatMnt: orderItems.sellerVatMnt,
+        paidAt: orders.paidAt,
+      })
       .from(orderItems)
       .innerJoin(orders, eq(orders.id, orderItems.orderId))
       .innerJoin(sellers, eq(sellers.id, orderItems.sellerId))
@@ -57,6 +73,11 @@ export async function runPayouts(period: string, now = new Date()): Promise<Payo
         amountMnt: p.amountMnt,
         status: p.status,
         itemCount: p.itemIds.length,
+        netMnt: p.netMnt,
+        vatMnt: p.vatMnt,
+        requiresInvoice: p.requiresInvoice,
+        sellerEbarimtNo: null,
+        sellerInvoicedAt: null,
         note: p.holdReason,
         bankRef: null,
         paidAt: null,
@@ -99,6 +120,11 @@ export interface PayoutView {
   periodFrom: string;
   periodTo: string;
   amountMnt: string;
+  netMnt: string | null;
+  vatMnt: string | null;
+  requiresInvoice: boolean;
+  sellerEbarimtNo: string | null;
+  sellerInvoicedAt: Date | null;
   itemCount: number;
   status: string;
   note: string | null;
@@ -127,6 +153,11 @@ export async function listPayouts(limit = 500): Promise<PayoutView[]> {
     periodFrom: p.periodFrom,
     periodTo: p.periodTo,
     amountMnt: p.amountMnt.toString(),
+    netMnt: p.netMnt?.toString() ?? null,
+    vatMnt: p.vatMnt?.toString() ?? null,
+    requiresInvoice: p.requiresInvoice,
+    sellerEbarimtNo: p.sellerEbarimtNo,
+    sellerInvoicedAt: p.sellerInvoicedAt,
     itemCount: p.itemCount,
     status: p.status,
     note: p.note,
@@ -136,14 +167,21 @@ export async function listPayouts(limit = 500): Promise<PayoutView[]> {
   }));
 }
 
-export type PayoutTransitionResult = { ok: true } | { ok: false; code: "not_found" | "state_changed" };
+export type PayoutTransitionResult = { ok: true } | { ok: false; code: "not_found" | "state_changed" | "invoice_required" };
 
 /** Шилжүүлсэн / хүлээлтээс гаргах / цуцлах — уншсан төлөвтөө нөхцөлтэй; цуцлахад мөрүүд дахин олгогдохоор чөлөөлөгдөнө. */
 export async function transitionPayout(id: string, action: PayoutAction, input: { bankRef?: string | null; note?: string | null }): Promise<PayoutTransitionResult> {
   const rule = PAYOUT_TRANSITIONS[action];
   return getDb().transaction(async (tx) => {
-    const [current] = await tx.select({ id: payouts.id }).from(payouts).where(eq(payouts.id, id)).limit(1);
+    const [current] = await tx
+      .select({ id: payouts.id, requiresInvoice: payouts.requiresInvoice, sellerEbarimtNo: payouts.sellerEbarimtNo })
+      .from(payouts)
+      .where(eq(payouts.id, id))
+      .for("update")
+      .limit(1);
     if (!current) return { ok: false, code: "not_found" } as const;
+    // НӨАТ төлөгч seller Entry-д eBarimt нэхэмжлэхээ (ДДТД) өгөөгүй бол шилжүүлэхгүй (мөр түгжээтэй уншсан).
+    if (action === "mark_paid" && markPaidBlocker(current)) return { ok: false, code: "invoice_required" } as const;
     const now = new Date();
     const [updated] = await tx
       .update(payouts)
@@ -162,7 +200,19 @@ export async function transitionPayout(id: string, action: PayoutAction, input: 
 }
 
 /** Seller-ийн хуудсанд — олгогдоогүй үлдэгдэл ба тооцоонууд. */
-export async function sellerPayoutSummary(sellerId: string): Promise<{ unpaidMnt: number; payouts: { periodFrom: string; amountMnt: number; status: string; paidAt: Date | null }[] }> {
+export interface SellerPayoutRow {
+  id: string;
+  periodFrom: string;
+  amountMnt: number;
+  netMnt: number | null;
+  vatMnt: number | null;
+  requiresInvoice: boolean;
+  sellerEbarimtNo: string | null;
+  status: string;
+  paidAt: Date | null;
+}
+
+export async function sellerPayoutSummary(sellerId: string): Promise<{ unpaidMnt: number; payouts: SellerPayoutRow[] }> {
   const db = getDb();
   const [[open], list] = await Promise.all([
     db
@@ -174,6 +224,55 @@ export async function sellerPayoutSummary(sellerId: string): Promise<{ unpaidMnt
   ]);
   return {
     unpaidMnt: Number(open?.sum ?? 0),
-    payouts: list.filter((p) => p.status !== "cancelled").map((p) => ({ periodFrom: p.periodFrom, amountMnt: Number(p.amountMnt), status: p.status, paidAt: p.paidAt })),
+    payouts: list
+      .filter((p) => p.status !== "cancelled")
+      .map((p) => ({
+        id: p.id,
+        periodFrom: p.periodFrom,
+        amountMnt: Number(p.amountMnt),
+        netMnt: p.netMnt === null ? null : Number(p.netMnt),
+        vatMnt: p.vatMnt === null ? null : Number(p.vatMnt),
+        requiresInvoice: p.requiresInvoice,
+        sellerEbarimtNo: p.sellerEbarimtNo,
+        status: p.status,
+        paidAt: p.paidAt,
+      })),
   };
+}
+
+/**
+ * Seller өөрийн тооцоонд Entry-д бичсэн eBarimt нэхэмжлэхийн ДДТД-г оруулна — ЗӨВХӨН өөрийн, нэхэмжлэх шаардсан,
+ * шилжүүлэхээс өмнөх (held | draft) тооцоонд; уншсан төлөвтөө нөхцөлтэй.
+ */
+export async function setPayoutInvoice(sellerId: string, payoutId: string, ebarimtNo: string): Promise<boolean> {
+  const [row] = await getDb()
+    .update(payouts)
+    .set({ sellerEbarimtNo: ebarimtNo, sellerInvoicedAt: new Date(), updatedAt: new Date() })
+    .where(
+      and(
+        eq(payouts.id, payoutId),
+        eq(payouts.sellerId, sellerId),
+        eq(payouts.requiresInvoice, true),
+        inArray(payouts.status, [...INVOICE_EDITABLE_STATUSES])
+      )
+    )
+    .returning({ id: payouts.id, amount: payouts.amountMnt });
+  if (row) await notifyTeam(`🧾 Seller нэхэмжлэх ирлээ (${Number(row.amount).toLocaleString("en-US")}₮) — Console-оос шилжүүлнэ`);
+  return Boolean(row);
+}
+
+// ─────────────── Store-ийн тохиргоо (Entry-ийн ТТД) ───────────────
+
+export const ENTRY_TIN_KEY = "entry_tin";
+
+export async function getStoreSetting(key: string): Promise<string | null> {
+  const [row] = await getDb().select({ value: storeSettings.value }).from(storeSettings).where(eq(storeSettings.key, key)).limit(1);
+  return row?.value ?? null;
+}
+
+export async function setStoreSetting(key: string, value: string): Promise<void> {
+  await getDb()
+    .insert(storeSettings)
+    .values({ key, value })
+    .onConflictDoUpdate({ target: storeSettings.key, set: { value, updatedAt: new Date() } });
 }

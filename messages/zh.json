@@ -245,6 +245,18 @@
     "account": "账号",
     "saveAccount": "保存账户",
     "saved": "账户已保存。",
-    "invalid": "银行名称或账号无效。"
+    "invalid": "银行名称或账号无效。",
+    "invoiceTitle": "增值税发票",
+    "invoiceLead": "作为增值税纳税人，请为每笔结算向 Entry 开具 eBarimt 发票并填写编号。无发票的结算不予转账。",
+    "invoiceTo": "收票方：{name}，税号 {tin}",
+    "tinUnknown": "请向 Entry 团队询问",
+    "invoiceAmounts": "{period}：净额 {net} + 增值税 {vat} = {total}",
+    "ebarimtNo": "票据编号（33 位）",
+    "sendInvoice": "提交发票",
+    "invoiced": "发票：{no}",
+    "invoiceNeeded": "待提交发票",
+    "invoiceSaved": "发票已登记。",
+    "invoiceInvalid": "票据编号须为 33 位数字。",
+    "invoiceLocked": "此结算无法添加发票。"
   }
 }

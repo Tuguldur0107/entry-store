@@ -1,7 +1,7 @@
 // Payout-ийн бодлого — ЦЭВЭР логик.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { INDIVIDUAL_HOLD_REASON, parseBankRef, PAYOUT_POLICY, PAYOUT_TRANSITIONS, periodBounds, planPayouts, previousPeriod, type PayableItem } from "../lib/payouts/plan.ts";
+import { INDIVIDUAL_HOLD_REASON, markPaidBlocker, parseBankRef, parseEbarimtNo, parseTin, PAYOUT_POLICY, PAYOUT_TRANSITIONS, periodBounds, planPayouts, previousPeriod, type PayableItem } from "../lib/payouts/plan.ts";
 
 const NOW = new Date("2026-12-10T04:00:00Z");
 const item = (patch: Partial<PayableItem>): PayableItem => ({
@@ -9,6 +9,9 @@ const item = (patch: Partial<PayableItem>): PayableItem => ({
   sellerId: "s1",
   sellerKind: "company",
   payoutMnt: 20_000n,
+  netMnt: 20_000n,
+  vatMnt: 0n,
+  sellerVatPayer: false,
   paidAt: new Date("2026-11-15T04:00:00Z"),
   ...patch,
 });
@@ -67,4 +70,46 @@ test("шилжилт ба банкны лавлах", () => {
   assert.equal(parseBankRef(" TXN-123 "), "TXN-123");
   assert.equal(parseBankRef("ab"), null);
   assert.equal(parseBankRef("a\nb c"), null);
+});
+
+test("НӨАТ төлөгч seller — нэхэмжлэх шаардана, цэвэр + НӨАТ нийлбэр", () => {
+  const { payouts } = planPayouts({
+    period: "2026-11",
+    now: NOW,
+    items: [
+      item({ itemId: "a", sellerVatPayer: true, netMnt: 10_000n, vatMnt: 1_000n, payoutMnt: 11_000n }),
+      item({ itemId: "b", sellerVatPayer: true, netMnt: 20_000n, vatMnt: 2_000n, payoutMnt: 22_000n }),
+    ],
+  });
+  assert.equal(payouts.length, 1);
+  assert.equal(payouts[0].amountMnt, 33_000n);
+  assert.equal(payouts[0].netMnt, 30_000n);
+  assert.equal(payouts[0].vatMnt, 3_000n);
+  assert.equal(payouts[0].requiresInvoice, true);
+});
+
+test("НӨАТ төлөгч бус seller — нэхэмжлэх шаардахгүй", () => {
+  const [p] = planPayouts({ period: "2026-11", now: NOW, items: [item({})] }).payouts;
+  assert.equal(p.requiresInvoice, false);
+});
+
+test("нэхэмжлэхгүй бол шилжүүлэхгүй", () => {
+  assert.equal(markPaidBlocker({ requiresInvoice: true, sellerEbarimtNo: null }), "invoice_required");
+  assert.equal(markPaidBlocker({ requiresInvoice: true, sellerEbarimtNo: "1".repeat(33) }), null);
+  assert.equal(markPaidBlocker({ requiresInvoice: false, sellerEbarimtNo: null }), null);
+});
+
+test("ДДТД — 33 оронтой, зай/зураас арилна", () => {
+  const n = "123456789012345678901234567890123";
+  assert.equal(parseEbarimtNo(n), n);
+  assert.equal(parseEbarimtNo("1234 5678-9012345678901234567890123"), n);
+  assert.equal(parseEbarimtNo("123"), null);
+  assert.equal(parseEbarimtNo("12345678901234567890123456789012a"), null);
+  assert.equal(parseEbarimtNo(null), null);
+});
+
+test("ТТД — 7–14 оронтой тоо", () => {
+  assert.equal(parseTin(" 6543210 "), "6543210");
+  assert.equal(parseTin("12AB"), null);
+  assert.equal(parseTin(""), null);
 });

@@ -245,6 +245,18 @@
     "account": "Account number",
     "saveAccount": "Save account",
     "saved": "Account saved.",
-    "invalid": "Bank name or account number is invalid."
+    "invalid": "Bank name or account number is invalid.",
+    "invoiceTitle": "VAT invoice",
+    "invoiceLead": "As a VAT payer, issue an eBarimt invoice to Entry for each payout and enter its ID. Payouts without an invoice are not transferred.",
+    "invoiceTo": "Bill to: {name}, TIN {tin}",
+    "tinUnknown": "ask the Entry team",
+    "invoiceAmounts": "{period}: net {net} + VAT {vat} = {total}",
+    "ebarimtNo": "Receipt ID (33 digits)",
+    "sendInvoice": "Submit invoice",
+    "invoiced": "Invoice: {no}",
+    "invoiceNeeded": "Invoice pending",
+    "invoiceSaved": "Invoice recorded.",
+    "invoiceInvalid": "The receipt ID must be 33 digits.",
+    "invoiceLocked": "An invoice can't be added to this payout."
   }
 }
